@@ -12,11 +12,13 @@ pub struct SystemTray {
     _separator: PredefinedMenuItem,
     _settings_item: MenuItem,
     _refresh_item: MenuItem,
+    _check_updates_item: MenuItem,
     _reset_item: MenuItem,
     _restart_item: MenuItem,
     _quit_item: MenuItem,
     pub settings_item_id: MenuId,
     pub refresh_item_id: MenuId,
+    pub check_updates_item_id: MenuId,
     pub reset_item_id: MenuId,
     pub restart_item_id: MenuId,
     pub quit_item_id: MenuId,
@@ -66,17 +68,33 @@ impl SystemTray {
         let no_devices_item = MenuItem::new("No devices connected", false, None);
         let separator = PredefinedMenuItem::separator();
         #[cfg(target_os = "macos")]
-        let (settings_label, refresh_label, reset_label, restart_label, quit_label) = (
+        let (
+            settings_label,
+            refresh_label,
+            check_updates_label,
+            reset_label,
+            restart_label,
+            quit_label,
+        ) = (
             "Settings...",
             "Refresh Devices",
+            "Check for Updates...",
             "Reset Dock Position",
             "Restart BatteryDock",
             "Quit BatteryDock",
         );
         #[cfg(not(target_os = "macos"))]
-        let (settings_label, refresh_label, reset_label, restart_label, quit_label) = (
+        let (
+            settings_label,
+            refresh_label,
+            check_updates_label,
+            reset_label,
+            restart_label,
+            quit_label,
+        ) = (
             "⚙ Settings",
             "🔄 Refresh Devices",
+            "🔎 Check for Updates...",
             "📌 Reset Dock Position",
             "♻ Restart BatteryDock",
             "❌ Exit BatteryDock",
@@ -84,12 +102,14 @@ impl SystemTray {
 
         let settings_item = MenuItem::new(settings_label, true, None);
         let refresh_item = MenuItem::new(refresh_label, true, None);
+        let check_updates_item = MenuItem::new(check_updates_label, true, None);
         let reset_item = MenuItem::new(reset_label, true, None);
         let restart_item = MenuItem::new(restart_label, true, None);
         let quit_item = MenuItem::new(quit_label, true, None);
 
         let settings_id = settings_item.id().clone();
         let refresh_id = refresh_item.id().clone();
+        let check_updates_id = check_updates_item.id().clone();
         let reset_id = reset_item.id().clone();
         let restart_id = restart_item.id().clone();
         let quit_id = quit_item.id().clone();
@@ -103,6 +123,7 @@ impl SystemTray {
         menu.append(&version_separator)?;
         menu.append(&settings_item)?;
         menu.append(&refresh_item)?;
+        menu.append(&check_updates_item)?;
         #[cfg(not(target_os = "macos"))]
         menu.append(&reset_item)?;
         menu.append(&restart_item)?;
@@ -124,11 +145,13 @@ impl SystemTray {
             _separator: separator,
             _settings_item: settings_item,
             _refresh_item: refresh_item,
+            _check_updates_item: check_updates_item,
             _reset_item: reset_item,
             _restart_item: restart_item,
             _quit_item: quit_item,
             settings_item_id: settings_id,
             refresh_item_id: refresh_id,
+            check_updates_item_id: check_updates_id,
             reset_item_id: reset_id,
             restart_item_id: restart_id,
             quit_item_id: quit_id,

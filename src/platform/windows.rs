@@ -133,6 +133,14 @@ pub fn is_autostart_enabled() -> bool {
 }
 
 pub fn open_settings_window() {
+    open_settings_with_params("--settings");
+}
+
+pub fn open_settings_and_check_updates() {
+    open_settings_with_params("--settings --check-updates");
+}
+
+fn open_settings_with_params(params: &str) {
     unsafe {
         if let Ok(existing) = FindWindowW(None, w!("BatteryDock Settings")) {
             if !existing.0.is_null() && IsWindow(existing).as_bool() {
@@ -146,7 +154,7 @@ pub fn open_settings_window() {
             let exe_str = exe.to_string_lossy().to_string();
             let exe_hstring = windows::core::HSTRING::from(exe_str);
             let open_hstring = windows::core::HSTRING::from("open");
-            let param_hstring = windows::core::HSTRING::from("--settings");
+            let param_hstring = windows::core::HSTRING::from(params);
             let _ = windows::Win32::UI::Shell::ShellExecuteW(
                 HWND(std::ptr::null_mut()),
                 PCWSTR(open_hstring.as_ptr()),

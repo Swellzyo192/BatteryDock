@@ -91,6 +91,10 @@ pub fn open_settings_window() {
     crate::platform::open_settings_window();
 }
 
+pub fn check_for_updates_ui() {
+    crate::platform::open_settings_and_check_updates();
+}
+
 fn compute_target_physical_rect(
     params: &DockLayoutParams,
     tb: &TaskbarGeometry,
@@ -431,17 +435,19 @@ impl BatteryDockApp {
         let ctx_tray = cc.egui_ctx.clone();
         let sync_tray = sync.clone();
 
-        let (quit_id, refresh_id, reset_id, restart_id, settings_id) = if let Some(t) = &tray {
-            (
-                Some(t.quit_item_id.clone()),
-                Some(t.refresh_item_id.clone()),
-                Some(t.reset_item_id.clone()),
-                Some(t.restart_item_id.clone()),
-                Some(t.settings_item_id.clone()),
-            )
-        } else {
-            (None, None, None, None, None)
-        };
+        let (quit_id, refresh_id, check_updates_id, reset_id, restart_id, settings_id) =
+            if let Some(t) = &tray {
+                (
+                    Some(t.quit_item_id.clone()),
+                    Some(t.refresh_item_id.clone()),
+                    Some(t.check_updates_item_id.clone()),
+                    Some(t.reset_item_id.clone()),
+                    Some(t.restart_item_id.clone()),
+                    Some(t.settings_item_id.clone()),
+                )
+            } else {
+                (None, None, None, None, None, None)
+            };
 
         #[cfg(target_os = "macos")]
         let tray = {
@@ -487,6 +493,11 @@ impl BatteryDockApp {
                     if let Some(rid) = &refresh_id {
                         if event.id == *rid {
                             engine_clone.trigger_refresh();
+                        }
+                    }
+                    if let Some(cuid) = &check_updates_id {
+                        if event.id == *cuid {
+                            check_for_updates_ui();
                         }
                     }
                     if let Some(sid) = &settings_id {
@@ -812,7 +823,13 @@ fn main() -> eframe::Result<()> {
     }
 
     let args: Vec<String> = std::env::args().collect();
-    if args.iter().any(|a| a == "--settings" || a == "-s") {
+    if args
+        .iter()
+        .any(|a| a == "--settings" || a == "-s" || a == "--check-updates")
+    {
+        if args.iter().any(|a| a == "--check-updates") {
+            updater::check_for_updates_async(false);
+        }
         return ui::settings_window::run_standalone_settings();
     }
 

@@ -141,6 +141,14 @@ pub fn open_settings_window() {
     }
 }
 
+pub fn open_settings_and_check_updates() {
+    if let Ok(exe) = std::env::current_exe() {
+        let _ = Command::new(exe)
+            .args(["--settings", "--check-updates"])
+            .spawn();
+    }
+}
+
 pub fn restart_app() {
     if let Ok(exe) = std::env::current_exe() {
         let _ = Command::new(exe).spawn();

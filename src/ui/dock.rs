@@ -582,6 +582,7 @@ impl DockOverlay {
                         match action {
                             DockContextMenuAction::Settings => *open_settings = true,
                             DockContextMenuAction::Refresh => refresh_requested = true,
+                            DockContextMenuAction::CheckUpdates => crate::check_for_updates_ui(),
                             DockContextMenuAction::ResetPosition => {
                                 config.position_mode = DockPositionMode::TaskbarLeftOfTray;
                                 config.custom_pos_x = 0.0;

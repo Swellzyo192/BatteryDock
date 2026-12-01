@@ -1955,6 +1955,7 @@ pub fn is_primary_mouse_button_down() -> bool {
 pub enum DockContextMenuAction {
     Settings,
     Refresh,
+    CheckUpdates,
     ResetPosition,
     Restart,
     Exit,
@@ -1980,6 +1981,7 @@ pub fn show_dock_context_menu(hwnd_val: isize, lang: Language) -> Option<DockCon
         const CMD_RESET: usize = 1003;
         const CMD_RESTART: usize = 1004;
         const CMD_EXIT: usize = 1005;
+        const CMD_CHECK_UPDATES: usize = 1006;
 
         let append_item = |id: usize, text: &str| {
             let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
@@ -1996,6 +1998,7 @@ pub fn show_dock_context_menu(hwnd_val: isize, lang: Language) -> Option<DockCon
 
         append_item(CMD_SETTINGS, lang.context_menu_settings());
         append_item(CMD_REFRESH, lang.context_menu_refresh());
+        append_item(CMD_CHECK_UPDATES, lang.check_updates_now_button());
         let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
         append_item(CMD_RESET, lang.context_menu_reset());
         append_item(CMD_RESTART, lang.context_menu_restart());
@@ -2018,6 +2021,7 @@ pub fn show_dock_context_menu(hwnd_val: isize, lang: Language) -> Option<DockCon
         match cmd.0 as usize {
             CMD_SETTINGS => Some(DockContextMenuAction::Settings),
             CMD_REFRESH => Some(DockContextMenuAction::Refresh),
+            CMD_CHECK_UPDATES => Some(DockContextMenuAction::CheckUpdates),
             CMD_RESET => Some(DockContextMenuAction::ResetPosition),
             CMD_RESTART => Some(DockContextMenuAction::Restart),
             CMD_EXIT => Some(DockContextMenuAction::Exit),
