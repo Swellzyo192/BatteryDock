@@ -51,6 +51,7 @@ struct DockLayoutParams {
     game_overlay_hotkey_enabled: bool,
     game_overlay_hotkey: OverlayHotkey,
     show_floating_pill_macos: bool,
+    show_on_all_monitors: bool,
 }
 
 struct DockSyncState {
@@ -164,6 +165,7 @@ fn refresh_layout_from_disk_and_engine(
         layout.game_overlay_hotkey_enabled = cfg.game_overlay_hotkey_enabled;
         layout.game_overlay_hotkey = cfg.game_overlay_hotkey;
         layout.show_floating_pill_macos = cfg.show_floating_pill_macos;
+        layout.show_on_all_monitors = cfg.show_on_all_monitors;
         return layout.clone();
     }
     sync.layout.lock().unwrap().clone()
@@ -183,7 +185,8 @@ fn sync_dock_window_once(
     }
 
     let currently_visible = is_window_visible_win32(hwnd);
-    let mut params = if !currently_visible {
+    let logically_visible = !sync.is_dock_hidden.load(Ordering::Acquire) && currently_visible;
+    let mut params = if !logically_visible {
         if let Some(eng) = engine {
             let mut due = false;
             if let Ok(mut last) = sync.last_hidden_refresh.lock() {
@@ -278,7 +281,7 @@ fn sync_dock_window_once(
         }
     }
 
-    if should_be_visible && !currently_visible {
+    if should_be_visible && !logically_visible {
         if let Some(eng) = engine {
             params = refresh_layout_from_disk_and_engine(sync, eng);
             if let Ok(mut last) = sync.last_hidden_refresh.lock() {
@@ -299,7 +302,19 @@ fn sync_dock_window_once(
     }
 
     if !should_be_visible {
-        if set_window_visible_noactivate(hwnd, false) {
+        #[cfg(windows)]
+        let keep_alive_offscreen = params.show_on_all_monitors;
+        #[cfg(not(windows))]
+        let keep_alive_offscreen = false;
+
+        if keep_alive_offscreen {
+            // Keep the root eframe window WS_VISIBLE offscreen so update() continues driving secondary monitor pills
+            set_window_physical_rect(hwnd, -32000, -32000, final_w.max(40), final_h.max(20));
+            if !currently_visible {
+                set_window_visible_noactivate(hwnd, true);
+            }
+            sync.is_dock_hidden.store(true, Ordering::Release);
+        } else if set_window_visible_noactivate(hwnd, false) {
             sync.is_dock_hidden.store(true, Ordering::Release);
         }
     } else {
@@ -309,7 +324,7 @@ fn sync_dock_window_once(
         } else {
             ensure_window_above_monitor_taskbar(hwnd, final_rect);
         }
-        if !currently_visible {
+        if !logically_visible {
             set_window_visible_noactivate(hwnd, true);
             if is_game_hud {
                 ensure_window_topmost_standalone(hwnd);
@@ -391,6 +406,7 @@ impl BatteryDockApp {
                 game_overlay_hotkey_enabled: config.game_overlay_hotkey_enabled,
                 game_overlay_hotkey: config.game_overlay_hotkey,
                 show_floating_pill_macos: config.show_floating_pill_macos,
+                show_on_all_monitors: config.show_on_all_monitors,
             }),
         });
 
@@ -544,6 +560,7 @@ impl BatteryDockApp {
         layout.game_overlay_hotkey_enabled = self.config.game_overlay_hotkey_enabled;
         layout.game_overlay_hotkey = self.config.game_overlay_hotkey;
         layout.show_floating_pill_macos = self.config.show_floating_pill_macos;
+        layout.show_on_all_monitors = self.config.show_on_all_monitors;
     }
 }
 
@@ -585,14 +602,17 @@ impl eframe::App for BatteryDockApp {
         while let Ok(updated_devices) = self.engine.receiver().try_recv() {
             latest_devices = Some(updated_devices);
         }
+        let mut devices_changed = false;
         if let Some(updated_devices) = latest_devices {
             self.devices = updated_devices;
+            devices_changed = true;
             ctx.request_repaint();
         }
         if forced_reload {
             let snapshot = self.engine.latest_snapshot();
             if !snapshot.is_empty() || !self.devices.is_empty() {
                 self.devices = snapshot;
+                devices_changed = true;
                 ctx.request_repaint();
             }
         }
@@ -751,6 +771,9 @@ impl eframe::App for BatteryDockApp {
                     }
 
                     let engine_cb = engine_ref.clone();
+                    if devices_changed {
+                        ctx.request_repaint();
+                    }
                     secondary_dock_ref.render_secondary_with_max_width(
                         ctx,
                         config_ref,

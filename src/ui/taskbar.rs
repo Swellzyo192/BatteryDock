@@ -1301,31 +1301,40 @@ impl TaskbarGeometry {
             // Check if an active fullscreen app (YouTube/video player, web browser, borderless game, or F11 window)
             // is active on target_monitor. Web browsers and video players do NOT trigger QUNS_RUNNING_D3D_FULL_SCREEN.
             let mut is_fullscreen_app_active = false;
+            let mut fg_is_desktop_or_taskbar = false;
 
             let fg = GetForegroundWindow();
-            if !fg.0.is_null()
-                && fg != GetDesktopWindow()
-                && fg != GetShellWindow()
-                && MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST) == target_monitor
-            {
-                let mut fg_pid = 0u32;
-                GetWindowThreadProcessId(fg, Some(&mut fg_pid));
-                if fg_pid != 0 && fg_pid != our_pid {
-                    let fg_class = get_window_class_lower(fg);
-                    if !is_shell_desktop_or_overlay_class(&fg_class)
-                        && !is_shell_flyout_window(fg_pid, &fg_class)
-                        && !is_window_cloaked(fg)
-                    {
-                        if let Some(fg_rect) = get_effective_window_rect(fg) {
-                            if rect_covers_monitor(fg_rect, monitor_rect) {
-                                is_fullscreen_app_active = true;
+            if !fg.0.is_null() {
+                let fg_class = get_window_class_lower(fg);
+                fg_is_desktop_or_taskbar = matches!(
+                    fg_class.as_str(),
+                    "progman" | "workerw" | "shell_traywnd" | "shell_secondarytraywnd"
+                );
+                if fg != GetDesktopWindow()
+                    && fg != GetShellWindow()
+                    && MonitorFromWindow(fg, MONITOR_DEFAULTTONEAREST) == target_monitor
+                {
+                    let mut fg_pid = 0u32;
+                    GetWindowThreadProcessId(fg, Some(&mut fg_pid));
+                    if fg_pid != 0 && fg_pid != our_pid {
+                        if !is_shell_desktop_or_overlay_class(&fg_class)
+                            && !is_shell_flyout_window(fg_pid, &fg_class)
+                            && !is_window_cloaked(fg)
+                        {
+                            if let Some(fg_rect) = get_effective_window_rect(fg) {
+                                if rect_covers_monitor(fg_rect, monitor_rect) {
+                                    is_fullscreen_app_active = true;
+                                }
                             }
                         }
                     }
                 }
             }
 
-            if check_global_d3d_fullscreen && !is_fullscreen_app_active {
+            if check_global_d3d_fullscreen
+                && !is_fullscreen_app_active
+                && !fg_is_desktop_or_taskbar
+            {
                 if let Ok(state) = SHQueryUserNotificationState() {
                     if state == QUNS_RUNNING_D3D_FULL_SCREEN {
                         is_fullscreen_app_active = true;
@@ -1339,6 +1348,10 @@ impl TaskbarGeometry {
                 let mut steps = 0usize;
                 while !cur.0.is_null() && steps < 64 {
                     steps += 1;
+                    // Windows below this monitor's taskbar in Z-order (e.g. after Win+D) cannot cover it
+                    if !tb_hwnd.0.is_null() && cur == tb_hwnd {
+                        break;
+                    }
                     let next = GetWindow(cur, GW_HWNDNEXT).unwrap_or(HWND(std::ptr::null_mut()));
                     if IsWindowVisible(cur).as_bool() && !IsIconic(cur).as_bool() {
                         let mut pid = 0u32;
