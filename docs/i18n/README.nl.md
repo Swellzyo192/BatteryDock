@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Download v1.1.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Bug melden](https://github.com/jorjanion/BatteryDock/issues/new) · [Apparaat aanvragen](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](../../CHANGELOG.md)
+[Download v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Bug melden](https://github.com/jorjanion/BatteryDock/issues/new) · [Apparaat aanvragen](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock praat direct met je hardware via HID, WinRT, macOS IOKit en Bluetoot
 Download de nieuwste versie op de **[Releases-pagina](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Download **`BatteryDock-Setup-v1.1.0.exe`** (installer) of **`BatteryDock-Windows-Portable.zip`** (portable zonder installatie).
+1. Download **`BatteryDock-Setup-v1.1.1.exe`** (installer) of **`BatteryDock-Windows-Portable.zip`** (portable zonder installatie).
 2. Start de app en schakel optioneel **BatteryDock starten met Windows** in via Instellingen.
 3. De pil verschijnt naast de klok met automatische GitHub-updates (uit te schakelen in Instellingen).
 

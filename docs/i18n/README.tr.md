@@ -163,7 +163,7 @@ BatteryDock, arka planda üretici yazılımı çalıştırmanıza gerek kalmadan
 En son sürümü **[Releases sayfasından](https://github.com/jorjanion/BatteryDock/releases/latest)** indirin:
 
 ### Windows (10 / 11)
-1. **`BatteryDock-Setup-v1.1.0.exe`** (Windows yükleyicisi) veya kurulumsuz taşınabilir bir sürüm tercih ediyorsanız **`BatteryDock-Windows-Portable.zip`** dosyasını indirin.
+1. **`BatteryDock-Setup-v1.1.1.exe`** (Windows yükleyicisi) veya kurulumsuz taşınabilir bir sürüm tercih ediyorsanız **`BatteryDock-Windows-Portable.zip`** dosyasını indirin.
 2. Uygulamayı çalıştırın ve isterseniz Ayarlar'dan Windows ile başlatmayı etkinleştirin.
 3. Gösterge görev çubuğunuzda saatin yanında belirir ve dahili GitHub otomatik güncellemeleri sizi güncel tutar (Ayarlar'dan kapatılabilir).
 

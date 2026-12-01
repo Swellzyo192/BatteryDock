@@ -163,7 +163,7 @@ BatteryDock liest Geräte direkt über HID, WinRT, macOS IOKit und Bluetooth aus
 Hol dir die neueste Version auf der **[Releases-Seite](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Lade **`BatteryDock-Setup-v1.1.0.exe`** (Installer) oder **`BatteryDock-Windows-Portable.zip`** (portabel ohne Installation) herunter.
+1. Lade **`BatteryDock-Setup-v1.1.1.exe`** (Installer) oder **`BatteryDock-Windows-Portable.zip`** (portabel ohne Installation) herunter.
 2. Starte die App und aktiviere optional **BatteryDock mit Windows starten** in den Einstellungen.
 3. BatteryDock erscheint neben der Uhr in der Taskleiste. Integrierte GitHub-Auto-Updates halten dich aktuell (in den Einstellungen abschaltbar).
 

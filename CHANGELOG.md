@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.1] - 2026-12-01
+
+BatteryDock 1.1.1 fixes multi-monitor pill freezing during fullscreen gaming, improves `Win + D` visibility, filters disconnected Logitech G HUB devices, and upgrades the auto-updater and context menus.
+
+### Added
+- **Hourly Background Auto-Update & Silent Install**: When **Auto-Update** is enabled, BatteryDock now checks for new releases every 1 hour in the background (in addition to startup) and installs updates silently (`/VERYSILENT`) with automatic restart.
+- **Version Header & "Check for Updates..." in Menus**: Added a disabled `BatteryDock v1.1.1` header at the top of the tray and dock context menus, along with a direct **Check for Updates...** action.
+
+### Fixed
+- **Multi-Monitor Pill Freeze During Fullscreen Gaming**: Keep the root event loop alive offscreen instead of `SW_HIDE` when **Show on all monitors** is enabled, so secondary monitor pills continue updating and responding to fullscreen changes while gaming on the primary display.
+- **Show Desktop (`Win + D`) Taskbar Visibility**: Prevent stale `QUNS_RUNNING_D3D_FULL_SCREEN` or lowered background fullscreen windows below the taskbar from hiding the primary dock pill when the desktop or taskbar is focused.
+- **Logitech G HUB Disconnected Devices**: Filter out `NOT_CONNECTED`, `DISCONNECTED`, `OFFLINE`, and `INACTIVE` devices reported by G HUB's WebSocket `/devices/list` so powered-off headsets (e.g., Logitech G733) disappear cleanly instead of showing stale cached percentages.
+
+---
+
 ## [1.1.0] - 2026-11-29
 
 BatteryDock 1.1.0 brings full **macOS (Apple Silicon & Intel)** support with a native Menu Bar mode and Apple IOKit battery polling, alongside major multi-monitor taskbar improvements and adaptive pill sizing on Windows.

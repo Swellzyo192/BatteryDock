@@ -163,7 +163,7 @@ BatteryDock은 제조사 프로그램 없이 HID, WinRT, macOS IOKit, Bluetooth�
 **[Releases 페이지](https://github.com/jorjanion/BatteryDock/releases/latest)**에서 최신 버전을 받으세요:
 
 ### Windows (10 / 11)
-1. **`BatteryDock-Setup-v1.1.0.exe`** (설치 파일) 또는 **`BatteryDock-Windows-Portable.zip`** (무설치 포터블)을 다운로드합니다.
+1. **`BatteryDock-Setup-v1.1.1.exe`** (설치 파일) 또는 **`BatteryDock-Windows-Portable.zip`** (무설치 포터블)을 다운로드합니다.
 2. 실행 후 필요하면 설정에서 **Windows 시작 시 자동 실행**을 켭니다.
 3. 시계 옆 작업 표시줄에 표시되며 내장 GitHub 자동 업데이트로 최신 버전을 유지합니다(설정에서 끌 수 있음).
 

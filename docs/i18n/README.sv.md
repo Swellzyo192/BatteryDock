@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Ladda ner v1.1.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Rapportera bugg](https://github.com/jorjanion/BatteryDock/issues/new) · [Begär enhetsstöd](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Ändringslogg](../../CHANGELOG.md)
+[Ladda ner v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Rapportera bugg](https://github.com/jorjanion/BatteryDock/issues/new) · [Begär enhetsstöd](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Ändringslogg](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock läser direkt från hårdvaran via HID, WinRT, macOS IOKit och Bluet
 Hämta senaste versionen på **[Releases-sidan](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Ladda ner **`BatteryDock-Setup-v1.1.0.exe`** (installerare) eller **`BatteryDock-Windows-Portable.zip`** (portabel version utan installation).
+1. Ladda ner **`BatteryDock-Setup-v1.1.1.exe`** (installerare) eller **`BatteryDock-Windows-Portable.zip`** (portabel version utan installation).
 2. Starta appen och aktivera gärna **Starta BatteryDock när Windows startar** i Inställningar.
 3. Kapseln visas bredvid klockan i aktivitetsfältet med inbyggda GitHub-uppdateringar (kan stängas av i Inställningar).
 

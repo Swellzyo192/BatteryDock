@@ -1,6 +1,6 @@
 [package]
 name = "battery-dock"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2021"
 authors = ["jorjanion"]
 description = "Ultra-lightweight Windows taskbar dock for peripheral battery levels (headphones, mice, keyboards, gamepads, VR) with custom alerts"
