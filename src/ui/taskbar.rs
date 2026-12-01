@@ -74,7 +74,8 @@ use windows::Win32::UI::WindowsAndMessaging::{
     GetShellWindow, GetSystemMetrics, GetTopWindow, GetWindow, GetWindowLongW, GetWindowRect,
     GetWindowTextW, GetWindowThreadProcessId, IsIconic, IsWindow, IsWindowVisible, PostMessageW,
     SetForegroundWindow, SetWindowLongW, SetWindowPos, ShowWindow, TrackPopupMenuEx, GWL_EXSTYLE,
-    GW_HWNDNEXT, GW_HWNDPREV, GW_OWNER, HWND_TOPMOST, LWA_ALPHA, MF_SEPARATOR, MF_STRING,
+    GW_HWNDNEXT, GW_HWNDPREV, GW_OWNER, HWND_TOPMOST, LWA_ALPHA, MF_GRAYED, MF_SEPARATOR,
+    MF_STRING,
     SM_CXSCREEN, SM_CYSCREEN, SM_SWAPBUTTON, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE,
     SWP_NOSIZE, SWP_NOZORDER, SW_HIDE, SW_SHOWNOACTIVATE, TPM_NONOTIFY, TPM_RETURNCMD,
     TPM_RIGHTBUTTON, WM_NULL, WS_EX_APPWINDOW, WS_EX_LAYERED, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
@@ -1984,6 +1985,14 @@ pub fn show_dock_context_menu(hwnd_val: isize, lang: Language) -> Option<DockCon
             let wide: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
             let _ = AppendMenuW(menu, MF_STRING, id, PCWSTR(wide.as_ptr()));
         };
+
+        let version_label = format!("BatteryDock v{}", env!("CARGO_PKG_VERSION"));
+        let version_wide: Vec<u16> = version_label
+            .encode_utf16()
+            .chain(std::iter::once(0))
+            .collect();
+        let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, PCWSTR(version_wide.as_ptr()));
+        let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
 
         append_item(CMD_SETTINGS, lang.context_menu_settings());
         append_item(CMD_REFRESH, lang.context_menu_refresh());

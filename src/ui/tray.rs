@@ -7,6 +7,8 @@ pub struct SystemTray {
     menu: Menu,
     device_items: Vec<MenuItem>,
     no_devices_item: MenuItem,
+    _version_item: MenuItem,
+    _version_separator: PredefinedMenuItem,
     _separator: PredefinedMenuItem,
     _settings_item: MenuItem,
     _refresh_item: MenuItem,
@@ -55,6 +57,12 @@ impl SystemTray {
         let icon = Icon::from_rgba(rgba, width, height)?;
 
         let menu = Menu::new();
+        let version_item = MenuItem::new(
+            format!("BatteryDock v{}", env!("CARGO_PKG_VERSION")),
+            false,
+            None,
+        );
+        let version_separator = PredefinedMenuItem::separator();
         let no_devices_item = MenuItem::new("No devices connected", false, None);
         let separator = PredefinedMenuItem::separator();
         #[cfg(target_os = "macos")]
@@ -91,6 +99,8 @@ impl SystemTray {
             menu.append(&no_devices_item)?;
             menu.append(&separator)?;
         }
+        menu.append(&version_item)?;
+        menu.append(&version_separator)?;
         menu.append(&settings_item)?;
         menu.append(&refresh_item)?;
         #[cfg(not(target_os = "macos"))]
@@ -109,6 +119,8 @@ impl SystemTray {
             menu,
             device_items: Vec::new(),
             no_devices_item,
+            _version_item: version_item,
+            _version_separator: version_separator,
             _separator: separator,
             _settings_item: settings_item,
             _refresh_item: refresh_item,
