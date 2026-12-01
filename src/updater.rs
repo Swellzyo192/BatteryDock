@@ -309,7 +309,12 @@ pub fn download_and_run_installer(installer_url: &str, version: &str) -> Result<
 
     #[cfg(windows)]
     let res = std::process::Command::new(&installer_path)
-        .args(["/SILENT", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"])
+        .args([
+            "/VERYSILENT",
+            "/SUPPRESSMSGBOXES",
+            "/CLOSEAPPLICATIONS",
+            "/RESTARTAPPLICATIONS",
+        ])
         .spawn();
 
     #[cfg(target_os = "macos")]
@@ -324,10 +329,20 @@ pub fn download_and_run_installer(installer_url: &str, version: &str) -> Result<
     ));
 
     match res {
-        Ok(_) => {
-            // Give installer a split second to take over, then terminate our process so files can be updated
-            std::thread::sleep(std::time::Duration::from_millis(300));
-            std::process::exit(0);
+        Ok(mut child) => {
+            // On Windows, let Inno Setup's CloseApplications=force close us so /RESTARTAPPLICATIONS
+            // reliably relaunches the updated BatteryDock.exe once installation finishes.
+            #[cfg(windows)]
+            {
+                let _ = child.wait();
+                std::process::exit(0);
+            }
+            #[cfg(not(windows))]
+            {
+                let _ = &mut child;
+                std::thread::sleep(std::time::Duration::from_millis(300));
+                std::process::exit(0);
+            }
         }
         Err(e) => Err(format!("Failed to launch installer: {e}")),
     }
@@ -380,6 +395,22 @@ pub fn check_for_updates_async(auto_install: bool) {
         }
 
         IS_BUSY.store(false, Ordering::SeqCst);
+    });
+}
+
+/// Starts a background thread that checks for updates every 1 hour when `auto_update` is enabled.
+pub fn start_background_auto_update_loop() {
+    std::thread::spawn(|| {
+        const ONE_HOUR: std::time::Duration = std::time::Duration::from_secs(3600);
+        loop {
+            std::thread::sleep(ONE_HOUR);
+            let auto_enabled = crate::config::AppConfig::try_load()
+                .map(|c| c.auto_update)
+                .unwrap_or(false);
+            if auto_enabled {
+                check_for_updates_async(true);
+            }
+        }
     });
 }
 

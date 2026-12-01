@@ -421,6 +421,7 @@ impl BatteryDockApp {
         if config.auto_update {
             updater::check_for_updates_async(true);
         }
+        updater::start_background_auto_update_loop();
 
         let tray = SystemTray::new().ok();
 
