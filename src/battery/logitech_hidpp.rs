@@ -214,6 +214,7 @@ pub struct GhubDeviceInfo {
     pub id: String,
     pub name: String,
     pub has_battery: bool,
+    pub is_connected: bool,
 }
 
 /// Splits top-level device objects inside G HUB `/devices/list` JSON and extracts id, display name,
@@ -278,10 +279,21 @@ pub fn parse_ghub_devices_list(json: &str) -> Vec<GhubDeviceInfo> {
                                                 find_json_field_value_start(obj, "capabilities")
                                                     .is_none()
                                             });
+                                    let is_connected = match parse_json_string_field(obj, "state") {
+                                        Some(state) => !matches!(
+                                            state.to_ascii_uppercase().as_str(),
+                                            "NOT_CONNECTED"
+                                                | "DISCONNECTED"
+                                                | "OFFLINE"
+                                                | "INACTIVE"
+                                        ),
+                                        None => true,
+                                    };
                                     devices.push(GhubDeviceInfo {
                                         id,
                                         name,
                                         has_battery,
+                                        is_connected,
                                     });
                                 }
                             }
@@ -567,27 +579,27 @@ Origin: file://\r\n\r\n";
         let list_req = r#"{"verb":"GET","path":"/devices/list"}"#;
         stream.write_all(&ws_encode_text_frame(list_req)).ok()?;
 
-        let dev_infos = if let Some(list_json) = ws_read_matching_json(
+        let dev_infos_opt = ws_read_matching_json(
             &mut stream,
             &mut rx_buf,
             "/devices/list",
             Duration::from_millis(500),
-        ) {
-            parse_ghub_devices_list(&list_json)
-        } else {
-            Vec::new()
-        };
+        )
+        .map(|list_json| parse_ghub_devices_list(&list_json));
 
-        let query_targets: Vec<GhubDeviceInfo> = if dev_infos.is_empty() {
-            (0..=3)
+        let query_targets: Vec<GhubDeviceInfo> = match dev_infos_opt {
+            None => (0..=3)
                 .map(|slot| GhubDeviceInfo {
                     id: format!("dev{:08x}", slot),
                     name: format!("Logitech Wireless Device #{}", slot + 1),
                     has_battery: true,
+                    is_connected: true,
                 })
-                .collect()
-        } else {
-            dev_infos.into_iter().filter(|d| d.has_battery).collect()
+                .collect(),
+            Some(dev_infos) => dev_infos
+                .into_iter()
+                .filter(|d| d.has_battery && d.is_connected)
+                .collect(),
         };
 
         // 2. Query /battery/{id}/state for each battery-capable device
@@ -778,9 +790,15 @@ mod tests {
         assert_eq!(parsed[0].id, "dev00000000");
         assert_eq!(parsed[0].name, "Logitech G733 Gaming Headset");
         assert!(parsed[0].has_battery);
+        assert!(
+            !parsed[0].is_connected,
+            "NOT_CONNECTED device in G HUB must be marked disconnected"
+        );
         assert!(!parsed[1].has_battery);
+        assert!(parsed[1].is_connected);
         assert_eq!(parsed[2].name, "Logitech G PRO X SUPERLIGHT");
         assert!(parsed[2].has_battery);
+        assert!(parsed[2].is_connected);
         assert!(
             !parsed[3].has_battery,
             "Wired device with capabilities but no hasBatteryStatus must default false"
