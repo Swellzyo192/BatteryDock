@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Si vous utilisez une souris sans fil d'une marque, un casque d'une autre et une 
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Personnalisation</b>: Thèmes Liquid Glass / Sombre / Clair / Système, HUD jeu, raccourcis et 21 langues.</sub>
+        <sub><b>Personnalisation</b>: Thèmes Liquid Glass / Sombre / Clair / Système, HUD jeu, raccourcis et 22 langues.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Si vous utilisez une souris sans fil d'une marque, un casque d'une autre et une 
 - **Autonomie et veille:** Estime le temps restant (ou temps avant 100%) et détecte la mise en veille.
 - **Alertes faible, critique et 100%:** Seuils globaux ou par appareil, mise en sourdine individuelle, son discret et notifications natives.
 
-### 21 langues intégrées
+### 22 langues intégrées
 - Détecte automatiquement la langue du système au premier lancement (avec repli sur l'anglais si non prise en charge).
 - Charge les polices natives du système à la demande pour un rendu net dans tous les alphabets sans téléchargement supplémentaire.
 

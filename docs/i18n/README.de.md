@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Wer eine kabellose Maus einer Marke, ein Headset einer anderen und einen Bluetoo
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Anpassung</b>: Liquid Glass / Dunkel / Hell / System-Design, Gaming-HUD, Hotkey und 21 Sprachen.</sub>
+        <sub><b>Anpassung</b>: Liquid Glass / Dunkel / Hell / System-Design, Gaming-HUD, Hotkey und 22 Sprachen.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Wer eine kabellose Maus einer Marke, ein Headset einer anderen und einen Bluetoo
 - **Laufzeit & Ruhezustand:** Schätzt verbleibende Laufzeit oder Ladezeit und erkennt inaktive Geräte.
 - **Niedrig-, Kritisch- & 100%-Warnung:** Globale oder gerätespezifische Schwellenwerte, Stummschaltung, sanfter Ton und native Desktop-Benachrichtigungen.
 
-### 21 Sprachen integriert
+### 22 Sprachen integriert
 - Erkennt beim ersten Start automatisch deine Systemsprache (mit Englisch als Standard-Fallback).
 - Nutzt bei Bedarf native Systemschriften für scharfe Darstellung aller Schriftsysteme ohne zusätzliche Downloads.
 

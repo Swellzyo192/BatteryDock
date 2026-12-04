@@ -21,6 +21,7 @@ pub enum Language {
     PortugueseBR,
     Russian,
     Swedish,
+    Slovak,
     Turkish,
     Ukrainian,
     Vietnamese,
@@ -168,6 +169,7 @@ impl Language {
         Language::PortugueseBR,
         Language::Russian,
         Language::Swedish,
+        Language::Slovak,
         Language::Turkish,
         Language::Ukrainian,
         Language::Vietnamese,
@@ -187,6 +189,7 @@ impl Language {
                 _ => Some(Language::ChineseSimplified),
             },
             0x05 => Some(Language::Czech),
+            0x1B => Some(Language::Slovak),
             0x07 => Some(Language::German),
             0x09 => Some(Language::English),
             0x0A => Some(Language::Spanish),
@@ -237,6 +240,8 @@ impl Language {
                 Some(Language::Arabic)
             } else if locale.starts_with("cs") {
                 Some(Language::Czech)
+            } else if locale.starts_with("sk") {
+                Some(Language::Slovak)
             } else if locale.starts_with("de") {
                 Some(Language::German)
             } else if locale.starts_with("fr") {
@@ -306,6 +311,7 @@ impl Language {
             Language::Polish => &europe::PL,
             Language::PortugueseBR => &europe::PT_BR,
             Language::Swedish => &europe::SV,
+            Language::Slovak => &europe::SK,
             Language::Turkish => &europe::TR,
             Language::Russian => &slavic_asia::RU,
             Language::Ukrainian => &slavic_asia::UK,
@@ -842,8 +848,8 @@ mod tests {
             "Dispositivos conectados (2)"
         );
 
-        // Verify all 21 languages have valid non-empty strings and positive dock widths
-        assert_eq!(Language::ALL.len(), 21);
+        // Verify all 22 languages have valid non-empty strings and positive dock widths
+        assert_eq!(Language::ALL.len(), 22);
         for &lang in Language::ALL {
             assert!(!lang.display_name().is_empty());
             assert!(!lang.no_devices_connected().is_empty());
@@ -885,6 +891,9 @@ mod tests {
             Language::from_windows_lang_id(0x0416),
             Some(Language::PortugueseBR)
         );
+        // Czech (cs-CZ = 0x0405) and Slovak (sk-SK = 0x041B) must not collide
+        assert_eq!(Language::from_windows_lang_id(0x0405), Some(Language::Czech));
+        assert_eq!(Language::from_windows_lang_id(0x041B), Some(Language::Slovak));
         // Unsupported language (e.g., Greek 0x0408, Finnish 0x040B) -> None (defaults to English)
         assert_eq!(Language::from_windows_lang_id(0x0408), None);
         assert_eq!(Language::from_windows_lang_id(0x040B), None);

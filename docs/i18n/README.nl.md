@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Als je een draadloze muis van het ene merk gebruikt, een headset van een ander e
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Aanpassing</b>: Liquid Glass / Donker / Licht / Systeem thema, Game HUD, sneltoets en 21 talen.</sub>
+        <sub><b>Aanpassing</b>: Liquid Glass / Donker / Licht / Systeem thema, Game HUD, sneltoets en 22 talen.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Als je een draadloze muis van het ene merk gebruikt, een headset van een ander e
 - **Batterijduur & slaapstand:** Schat de resterende tijd en herkent apparaten in slaapstand.
 - **Laag, kritiek en 100% vol meldingen:** Drempels per apparaat, dempen, zacht geluid en Windows-meldingen.
 
-### 21 talen ingebouwd
+### 22 talen ingebouwd
 - Herkent automatisch je Windows-taal bij eerste start (met Engels als standaard fallback).
 - Laadt native Windows-lettertypen op aanvraag voor scherpe weergave van elk schrift.
 

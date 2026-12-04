@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Nếu bạn dùng chuột không dây của một hãng, tai nghe hãng khác v�
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Tùy chỉnh</b>: Giao diện Liquid Glass / Tối / Sáng / Hệ thống, lớp phủ HUD chơi game, phím tắt và 21 ngôn ngữ.</sub>
+        <sub><b>Tùy chỉnh</b>: Giao diện Liquid Glass / Tối / Sáng / Hệ thống, lớp phủ HUD chơi game, phím tắt và 22 ngôn ngữ.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Nếu bạn dùng chuột không dây của một hãng, tai nghe hãng khác v�
 - **Ước tính thời gian & chế độ ngủ:** Tính thời gian còn lại hoặc thời gian sạc đầy và nhận diện thiết bị đang ngủ.
 - **Cảnh báo pin yếu, nguy kịch và đầy 100%:** Ngưỡng chung hoặc riêng từng thiết bị, tắt tiếng riêng, âm báo nhẹ và thông báo Windows.
 
-### Tích hợp 21 ngôn ngữ
+### Tích hợp 22 ngôn ngữ
 - Tự động nhận diện ngôn ngữ Windows ở lần chạy đầu tiên (mặc định tiếng Anh nếu chưa hỗ trợ).
 - Tự động nạp phông chữ gốc của Windows khi cần để hiển thị sắc nét mọi bộ chữ.
 

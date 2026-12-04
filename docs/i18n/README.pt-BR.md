@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Se você usa um mouse sem fio de uma marca, um headset de outra e ainda um contr
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Personalização</b>: Temas Liquid Glass / Escuro / Claro / Sistema, HUD para jogos, atalho global e 21 idiomas.</sub>
+        <sub><b>Personalização</b>: Temas Liquid Glass / Escuro / Claro / Sistema, HUD para jogos, atalho global e 22 idiomas.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Se você usa um mouse sem fio de uma marca, um headset de outra e ainda um contr
 - **Autonomia e modo espera:** Estima o tempo restante ou tempo até 100% e detecta periféricos inativos.
 - **Alertas de bateria fraca, crítica e 100%:** Limites globais ou por dispositivo, silenciamento individual, som suave e notificações nativas.
 
-### 21 idiomas incluídos
+### 22 idiomas incluídos
 - Detecta automaticamente o idioma do sistema na primeira execução (com inglês como padrão caso não suportado).
 - Usa fontes nativas do sistema para renderização nítida em todos os alfabetos sem downloads extras.
 

@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>التخصيص</b>: سمات Liquid Glass / داكن / فاتح / النظام، تراكب الألعاب HUD، اختصار عالمي و21 لغة.</sub>
+        <sub><b>التخصيص</b>: سمات Liquid Glass / داكن / فاتح / النظام، تراكب الألعاب HUD، اختصار عالمي و22 لغة.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@
 - **الوقت المتبقي ووضع السكون:** يقدر الوقت المتبقي للاستخدام أو اكتمال الشحن ويكتشف الأجهزة الخاملة.
 - **تنبيهات الانخفاض والخطر والشحن 100%:** حدود عامة أو لكل جهاز، كتم أجهزة معينة، نغمة لطيفة وإشعارات ويندوز الأصلية.
 
-### 21 لغة مدمجة
+### 22 لغة مدمجة
 - يكتشف لغة نظام ويندوز تلقائياً عند التشغيل الأول (أو يستخدم الإنجليزية إذا لم تكن مدعومة).
 - يحمّل خطوط ويندوز الأصلية عند الحاجة لعرض واضح لكل اللغات.
 

@@ -29,6 +29,7 @@
 <b>Polski</b> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Jeśli używasz bezprzewodowej myszy jednej marki, słuchawek innej i do tego ko
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Personalizacja</b>: Motywy Liquid Glass / Ciemny / Jasny / Systemowy, nakładka HUD do gier, skrót i 21 języków.</sub>
+        <sub><b>Personalizacja</b>: Motywy Liquid Glass / Ciemny / Jasny / Systemowy, nakładka HUD do gier, skrót i 22 języków.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Jeśli używasz bezprzewodowej myszy jednej marki, słuchawek innej i do tego ko
 - **Czas pracy i uśpienie:** Szacuje pozostały czas działania lub ładowania oraz wykrywa tryb uśpienia.
 - **Alerty niskiego, krytycznego i 100% poziomu:** Progi globalne lub indywidualne, wyciszenie, delikatny dźwięk i powiadomienia Windows.
 
-### 21 wbudowanych języków
+### 22 wbudowane języki
 - Automatycznie wykrywa język systemu Windows przy pierwszym uruchomieniu (z domyślnym angielskim dla nieobsługiwanych).
 - Wczytuje natywne czcionki Windows na żądanie, zapewniając idealne wyświetlanie każdego alfabetu.
 

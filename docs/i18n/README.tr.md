@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <b>Türkçe</b> ·
@@ -101,7 +102,7 @@ Bir markadan kablosuz fare, başka bir markadan kulaklık ve üstüne bir Blueto
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Özelleştirme</b>: Liquid Glass / Koyu / Açık / Sistem temaları, oyun HUD katmanı, kısayol ve 21 dil.</sub>
+        <sub><b>Özelleştirme</b>: Liquid Glass / Koyu / Açık / Sistem temaları, oyun HUD katmanı, kısayol ve 22 dil.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Bir markadan kablosuz fare, başka bir markadan kulaklık ve üstüne bir Blueto
 - **Süre tahmini ve uyku algılama:** Kalan kullanım veya dolum süresini tahmin eder ve uyku modunu algılar.
 - **Düşük, kritik ve %100 şarj uyarıları:** Genel veya cihaza özel eşikler, cihaz bazlı sessize alma, hafif ses ve Windows bildirimleri.
 
-### Dahili 21 dil
+### Dahili 22 dil
 - İlk açılışta Windows dilinizi otomatik algılar ve destekleniyorsa uygular (aksi halde İngilizce).
 - Tüm alfabelerin net görünmesi için Windows sistem yazı tiplerini gerektiğinde otomatik yükler.
 

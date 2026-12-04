@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <b>Svenska</b> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Använder du trådlös mus från ett märke, headset från ett annat och dessuto
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Anpassning</b>: Liquid Glass / Mörk / Ljus / System, spel-HUD, snabbtangent och 21 språk.</sub>
+        <sub><b>Anpassning</b>: Liquid Glass / Mörk / Ljus / System, spel-HUD, snabbtangent och 22 språk.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Använder du trådlös mus från ett märke, headset från ett annat och dessuto
 - **Batteritid & viloläge:** Uppskattar återstående tid eller tid till full laddning och känner av viloläge.
 - **Låg, kritisk & 100%-varning:** Globala eller individuella gränser, ljudlös per enhet, mjukt ljud och Windows-aviseringar.
 
-### 21 inbyggda språk
+### 22 inbyggda språk
 - Identifierar automatiskt ditt Windows-språk vid första start (engelska som reserv).
 - Laddar inbyggda Windows-teckensnitt vid behov för knivskarp text på alla skriftsystem.
 

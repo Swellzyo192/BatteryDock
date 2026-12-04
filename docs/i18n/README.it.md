@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Se usi un mouse wireless di un marchio, delle cuffie di un altro e in più un co
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Personalizzazione</b>: Temi Liquid Glass / Scuro / Chiaro / Sistema, HUD giochi, scorciatoia e 21 lingue.</sub>
+        <sub><b>Personalizzazione</b>: Temi Liquid Glass / Scuro / Chiaro / Sistema, HUD giochi, scorciatoia e 22 lingue.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Se usi un mouse wireless di un marchio, delle cuffie di un altro e in più un co
 - **Autonomia e sospensione:** Stima il tempo residuo o alla carica completa e rileva lo stato di standby.
 - **Avvisi scarica, critica e 100%:** Soglie globali o per dispositivo, silenziamento singolo, suono discreto e notifiche native del sistema.
 
-### 21 lingue integrate
+### 22 lingue integrate
 - Rileva automaticamente la lingua del sistema al primo avvio (con inglese come fallback).
 - Utilizza i font nativi di sistema su richiesta per una resa nitida in ogni alfabeto senza download aggiuntivi.
 

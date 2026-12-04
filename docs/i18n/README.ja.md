@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>カスタマイズ</b>: Liquid Glass / ダーク / ライト / システムテーマ、ゲーム HUD、ホットキー、21言語。</sub>
+        <sub><b>カスタマイズ</b>: Liquid Glass / ダーク / ライト / システムテーマ、ゲーム HUD、ホットキー、22言語。</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@
 - **残り時間とスリープ検知:** 残り稼働時間や満充電までの時間を推定し、スリープ状態も検知します。
 - **低残量・危機・100%満充電アラート:** 全体またはデバイスごとのしきい値、個別ミュート、チャイム音、Windows 通知に対応。
 
-### 21言語を標準搭載
+### 22言語を標準搭載
 - 初回起動時に Windows の表示言語を自動検出し、対応言語へ切り替えます (未対応の場合は英語)。
 - Windows 標準フォントを必要に応じて読み込み、日本語・中国語・韓国語・アラビア語・ヒンディー語などを鮮明に表示します。
 

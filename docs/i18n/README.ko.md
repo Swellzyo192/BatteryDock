@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>사용자 지정</b>: Liquid Glass / 다크 / 라이트 / 시스템 테마, 게임 HUD, 전역 단축키, 21개 언어.</sub>
+        <sub><b>사용자 지정</b>: Liquid Glass / 다크 / 라이트 / 시스템 테마, 게임 HUD, 전역 단축키, 22개 언어.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@
 - **잔여 시간 및 절전 감지:** 남은 사용 시간 또는 완충 시간을 추정하고 절전 모드를 감지합니다.
 - **부족, 위험 및 100% 완충 알림:** 전체 또는 장치별 임계값, 개별 음소거, 부드러운 알림음, Windows 데스크톱 알림 지원.
 
-### 21개 언어 기본 내장
+### 22개 언어 기본 내장
 - 처음 실행 시 Windows 언어를 자동 감지해 적용합니다(미지원 언어는 영어 기본값).
 - Windows 기본 시스템 글꼴을 필요 시 불러와 모든 문자를 선명하게 표시합니다.
 

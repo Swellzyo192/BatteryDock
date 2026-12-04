@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>कस्टमाइज़ेशन</b>: Liquid Glass / डार्क / लाइट / सिस्टम थीम, गेमिंग HUD, शॉर्टकट और 21 भाषाएं।</sub>
+        <sub><b>कस्टमाइज़ेशन</b>: Liquid Glass / डार्क / लाइट / सिस्टम थीम, गेमिंग HUD, शॉर्टकट और 22 भाषाएं।</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@
 - **बैकअप समय और स्लीप मोड:** शेष समय या फुल चार्ज समय का अनुमान लगाता है और स्लीप डिवाइस पहचानता है।
 - **कम, गंभीर और 100% चार्ज अलर्ट:** ग्लोबल या प्रति-डिवाइस सीमा, म्यूट विकल्प, हल्की ध्वनि और Windows नोटिफिकेशन।
 
-### 21 भाषाएं बिल्ट-इन
+### 22 भाषाएं बिल्ट-इन
 - पहली बार चलने पर Windows भाषा अपने आप पहचानता है (असमर्थित होने पर English)।
 - सभी लिपियों को स्पष्ट दिखाने के लिए जरूरत पर Windows के नेटिव फॉन्ट लोड करता है।
 

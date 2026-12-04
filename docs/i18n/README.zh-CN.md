@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>个性化设置</b>: Liquid Glass / 深色 / 浅色 / 跟随系统主题、游戏 HUD 悬浮窗、快捷键与 21 种语言。</sub>
+        <sub><b>个性化设置</b>: Liquid Glass / 深色 / 浅色 / 跟随系统主题、游戏 HUD 悬浮窗、快捷键与 22 种语言。</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@
 - **续航与休眠识别:** 估算剩余使用时间或充满所需时间，并识别设备休眠状态。
 - **低电量、极低电量与 100% 充满提醒:** 支持全局或单设备阈值、单独静音、柔和提示音与 Windows 桌面通知。
 
-### 内置 21 种语言
+### 内置 22 种语言
 - 首次启动自动识别 Windows 系统语言并切换 (暂未支持的语言默认英文)。
 - 按需加载 Windows 原生系统字体，确保各种文字清晰无方块。
 

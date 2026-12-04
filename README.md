@@ -29,6 +29,7 @@
 <a href="docs/i18n/README.pl.md">Polski</a> ·
 <a href="docs/i18n/README.sv.md">Svenska</a> ·
 <a href="docs/i18n/README.cs.md">Čeština</a> ·
+<a href="docs/i18n/README.sk.md">Slovenčina</a> ·
 <a href="docs/i18n/README.ru.md">Русский</a> ·
 <a href="docs/i18n/README.uk.md">Українська</a> ·
 <a href="docs/i18n/README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ If you use a wireless mouse from one brand, a headset from another, and a Blueto
       </td>
       <td align="center" valign="top" width="33%">
         <img src="docs/screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Customization</b>: Liquid Glass / Dark / Light / System themes, Gaming HUD overlay, hotkeys, and 21 languages.</sub>
+        <sub><b>Customization</b>: Liquid Glass / Dark / Light / System themes, Gaming HUD overlay, hotkeys, and 22 languages.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ If you use a wireless mouse from one brand, a headset from another, and a Blueto
 - **Autonomy & sleep detection:** Estimates remaining battery life (or time to full charge) and detects idle/sleeping peripherals.
 - **Low, critical, and 100% full-charge alerts:** Configure global or per-device thresholds, mute individual peripherals, play a gentle chime, and get native Windows desktop notifications even while the pill is hidden.
 
-### 21 Languages Built In
+### 22 Languages Built In
 - Automatically detects your Windows UI language on first launch and switches to it if supported, falling back to English otherwise.
 - Native Windows system font fallbacks ensure crisp rendering across Latin, Cyrillic, Arabic, Devanagari, Japanese, Korean, and Simplified/Traditional Chinese scripts without extra downloads.
 

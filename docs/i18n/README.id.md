@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Jika Anda memakai mouse nirkabel dari satu merek, headset dari merek lain, serta
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Kustomisasi</b>: Tema Liquid Glass / Gelap / Terang / Sistem, HUD game, pintasan global, dan 21 bahasa.</sub>
+        <sub><b>Kustomisasi</b>: Tema Liquid Glass / Gelap / Terang / Sistem, HUD game, pintasan global, dan 22 bahasa.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Jika Anda memakai mouse nirkabel dari satu merek, headset dari merek lain, serta
 - **Estimasi waktu & mode tidur:** Memperkirakan sisa waktu atau waktu isi penuh dan mendeteksi perangkat tidur.
 - **Peringatan lemah, kritis, dan penuh 100%:** Batas global atau per perangkat, bisukan per perangkat, suara lembut, dan notifikasi Windows.
 
-### 21 bahasa bawaan
+### 22 bahasa bawaan
 - Otomatis mendeteksi bahasa Windows saat pertama dijalankan (default Inggris jika belum didukung).
 - Memuat font sistem Windows sesuai kebutuhan agar setiap aksara tampil tajam.
 

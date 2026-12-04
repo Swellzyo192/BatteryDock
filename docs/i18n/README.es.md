@@ -29,6 +29,7 @@
 <a href="README.pl.md">Polski</a> ·
 <a href="README.sv.md">Svenska</a> ·
 <a href="README.cs.md">Čeština</a> ·
+<a href="README.sk.md">Slovenčina</a> ·
 <a href="README.ru.md">Русский</a> ·
 <a href="README.uk.md">Українська</a> ·
 <a href="README.tr.md">Türkçe</a> ·
@@ -101,7 +102,7 @@ Si usas un ratón inalámbrico de una marca, unos auriculares de otra y encima u
       </td>
       <td align="center" valign="top" width="33%">
         <img src="../screenshots/settings-customization.jpg" alt="BatteryDock Customization settings v1.0.0" /><br />
-        <sub><b>Personalización</b>: Temas Liquid Glass / Oscuro / Claro / Sistema, HUD para juegos, atajos y 21 idiomas.</sub>
+        <sub><b>Personalización</b>: Temas Liquid Glass / Oscuro / Claro / Sistema, HUD para juegos, atajos y 22 idiomas.</sub>
       </td>
     </tr>
   </table>
@@ -134,7 +135,7 @@ Si usas un ratón inalámbrico de una marca, unos auriculares de otra y encima u
 - **Autonomía y modo reposo:** Estima el tiempo restante de uso o de carga completa y detecta cuándo un periférico entra en reposo.
 - **Alertas de batería baja, crítica y 100% cargada:** Configura umbrales globales o por dispositivo, silencia dispositivos concretos y recibe un sonido suave y notificaciones nativas de escritorio incluso con la pastilla oculta.
 
-### 21 idiomas integrados
+### 22 idiomas integrados
 - Detecta automáticamente el idioma del sistema al iniciar y lo aplica si está soportado (con inglés por defecto en caso contrario).
 - Carga fuentes nativas del sistema bajo demanda para mostrar con nitidez alfabetos latino, cirílico, árabe, hindi, japonés, coreano y chino sin descargas adicionales.
 
