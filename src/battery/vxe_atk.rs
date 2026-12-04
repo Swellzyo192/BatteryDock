@@ -36,6 +36,9 @@ pub const ATK_PIDS: [u16; 4] = [
 const ATK_USAGE_PAGE: u16 = 0xFF02;
 
 const REPORT_ID: u8 = 0x08;
+/// Split-channel receivers answer on `0xFF01` under report ID `0x09`, one higher than the
+/// interrupt-channel `0x08`.
+const SPLIT_REPORT_ID: u8 = 0x09;
 const PAYLOAD_LEN: usize = 16;
 const FRAME_LEN: usize = PAYLOAD_LEN + 1;
 
@@ -81,8 +84,15 @@ pub fn has_valid_checksum(frame: &[u8]) -> bool {
 }
 
 /// Decodes a battery reply into `(percentage, charging, millivolts)`.
+/// Decodes an interrupt-channel battery reply into `(percentage, charging, millivolts)`.
 pub fn parse_battery_reply(frame: &[u8]) -> Option<(u8, bool, Option<u16>)> {
     if frame.len() < REPLY_DATA_OFF || !has_valid_checksum(frame) {
+        return None;
+    }
+    // The checksum covers `frame[1..15]`, so the report ID itself is unverified. Any input
+    // report with an accidental checksum match and a `0x04` at index 1 would otherwise be read
+    // as a battery reading.
+    if frame[0] != REPORT_ID {
         return None;
     }
     if frame[REPLY_CMD_OFF] != CMD_BATTERY {
@@ -150,6 +160,10 @@ fn drain(device: &HidDevice) {
 ///
 /// The mouse sleeps when idle, so the first frame after a pause is frequently dropped and the
 /// query is retried a few times before giving up.
+///
+/// A `0` percentage is a real reading here: when a `0x373b` mouse is switched off the receiver
+/// goes silent instead of caching the last value, so only "no reply" means "off". The split
+/// `0x25a7` collector has the opposite behaviour and drops `0` for that reason.
 pub fn read_atk_battery(device: &HidDevice) -> Option<(u8, bool)> {
     drain(device);
 
@@ -282,6 +296,11 @@ pub fn parse_split_battery_reply(frame: &[u8]) -> Option<(u8, bool)> {
 
     let sum: u16 = frame[1..PAYLOAD_LEN].iter().map(|&x| x as u16).sum();
     if (SPLIT_REPLY_CHECKSUM_BASE as u16).wrapping_sub(sum) as u8 != frame[PAYLOAD_LEN] {
+        return None;
+    }
+    // Same reasoning as `parse_battery_reply`: the checksum excludes index 0, so the report ID
+    // has to be checked separately or a foreign frame with a coincidental checksum parses.
+    if frame[0] != SPLIT_REPORT_ID {
         return None;
     }
     if frame[REPLY_CMD_OFF] != CMD_BATTERY {
@@ -649,6 +668,30 @@ mod tests {
             );
         }
         assert!(!devices.is_empty(), "ATK collector found nothing");
+    }
+
+    #[test]
+    fn test_parse_rejects_foreign_report_id() {
+        // The checksum covers `frame[1..15]`, so a frame with a different report ID still
+        // carries a valid checksum. Without the explicit report ID check it would parse.
+        let mut frame = [
+            0x08, 0x04, 0x00, 0x00, 0x00, 0x02, 0x2D, 0x00, 0x0E, 0xF2, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x1A,
+        ];
+        frame[0] = 0x30;
+        assert!(has_valid_checksum(&frame));
+        assert_eq!(parse_battery_reply(&frame), None);
+    }
+
+    #[test]
+    fn test_parse_split_rejects_foreign_report_id() {
+        // Same hole on the split channel, where the expected report ID is 0x09.
+        let mut frame = [
+            0x09, 0x04, 0x00, 0x00, 0x00, 0x02, 0x4b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0xfb,
+        ];
+        frame[0] = REPORT_ID;
+        assert_eq!(parse_split_battery_reply(&frame), None);
     }
 
     /// Reads the real split-channel receiver attached to this machine. Run with `--ignored`.
