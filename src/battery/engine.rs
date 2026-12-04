@@ -49,8 +49,9 @@ impl BatteryEngine {
             let mut collectors: Vec<Box<dyn BatteryCollector>> = vec![
                 Box::new(LogitechHidppCollector::new()),
                 Box::new(RazerCollector::new()),
-                // Must run before RazerCollector would ever claim these receivers: the PA
-                // family exposes no feature reports, so it needs its own interrupt path.
+                // Registered right after RazerCollector: RazerCollector gives up on these
+                // receivers at send_feature_report(), so this collector gets the next look.
+                // The PA family exposes no feature reports and needs its interrupt path.
                 Box::new(RazerPaCollector::new()),
                 Box::new(GenericHidCollector::new()),
                 Box::new(AudioHeadsetCollector::new()),

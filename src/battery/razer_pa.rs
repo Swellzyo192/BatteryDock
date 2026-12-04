@@ -101,6 +101,13 @@ pub fn parse_pa_reply(data: &[u8], cmd_id: u8) -> Option<Vec<u8>> {
         if off == 0 && data[0] != REPORT_ID {
             continue;
         }
+        // Only fall back to the shifted window when the buffer clearly is not a report-ID
+        // frame. Testing both offsets on the same buffer would let an unrelated input report
+        // (volume wheel, mute button) match by accident, since the shifted window then sits
+        // over ordinary payload bytes.
+        if off == -1 && data[0] == REPORT_ID {
+            continue;
+        }
         let cmd_idx = REPLY_CMD_OFF as i32 + off;
         if cmd_idx < 0 {
             continue;
@@ -157,21 +164,27 @@ fn drain(device: &HidDevice) {
     }
 }
 
-fn remote(device: &HidDevice, on: bool) {
-    let _ = device.write(&frame_remote(on));
+/// Puts the receiver into (`on`) or out of remote mode. Returns `false` when the interface
+/// refused the write, and only then skips the settle delay.
+fn remote(device: &HidDevice, on: bool) -> bool {
+    if device.write(&frame_remote(on)).is_err() {
+        return false;
+    }
     std::thread::sleep(Duration::from_millis(REMOTE_SETTLE_MS));
+    true
 }
 
-/// Sends `cmd_id` and returns its payload. Leaves the receiver out of remote mode on exit.
+/// Sends `cmd_id` and returns its payload. Caller owns the remote-mode session.
 fn query(device: &HidDevice, cmd_id: u8) -> Option<Vec<u8>> {
     drain(device);
 
-    // Sacrificial frame: after ~0.3 s of idle the link is asleep and swallows the next write.
-    remote(device, true);
-
     let mut result = None;
     for _ in 0..ATTEMPTS {
-        remote(device, true);
+        if !remote(device, true) {
+            // This interface does not accept output reports; do not burn the shared
+            // `hid-worker` thread on further attempts.
+            break;
+        }
         if device.write(&frame_query(cmd_id)).is_err() {
             break;
         }
@@ -196,26 +209,41 @@ fn query(device: &HidDevice, cmd_id: u8) -> Option<Vec<u8>> {
         }
     }
 
-    // Always release remote mode, even when the query failed, so the headset keeps working
-    // normally (audio, mic, buttons) after we are done.
-    remote(device, false);
     result
 }
 
 /// Reads the charge level and charging state from an already-open PA receiver.
+///
+/// Enters remote mode once for both queries and always releases it again, so a poll toggles
+/// remote mode once instead of once per command.
 pub fn read_pa_battery(device: &HidDevice) -> Option<(u8, bool)> {
-    let payload = query(device, CMD_BATTERY)?;
-    let level = *payload.first()?;
-    if level > 100 {
+    drain(device);
+
+    // Sacrificial frame: after ~0.3 s of idle the link is asleep and swallows the next write.
+    if !remote(device, true) {
         return None;
     }
 
-    let charging = query(device, CMD_CHARGING)
-        .and_then(|p| p.first().copied())
-        .map(|v| v != 0)
-        .unwrap_or(false);
+    let result = (|| {
+        let payload = query(device, CMD_BATTERY)?;
+        let level = *payload.first()?;
+        if level > 100 {
+            return None;
+        }
 
-    Some((level, charging))
+        let charging = query(device, CMD_CHARGING)
+            .and_then(|p| p.first().copied())
+            .map(|v| v != 0)
+            .unwrap_or(false);
+
+        Some((level, charging))
+    })();
+
+    // Always release remote mode, even when the query failed, so the headset keeps working
+    // normally (audio, mic, buttons) after we are done.
+    remote(device, false);
+
+    result
 }
 
 impl BatteryCollector for RazerPaCollector {
@@ -247,7 +275,10 @@ impl BatteryCollector for RazerPaCollector {
                     .unwrap_or_else(|| dev_info.path().to_string_lossy().to_string());
 
                 let id = format!("razer_pa_{:04x}_{}", pid, serial);
-                if !seen_ids.insert(id.clone()) {
+                // Only mark the receiver as seen once it actually produced a reading: several
+                // collections can share this VID/PID and serial, and a non-PA collection must
+                // not shadow the one that answers.
+                if seen_ids.contains(&id) {
                     continue;
                 }
 
@@ -259,12 +290,15 @@ impl BatteryCollector for RazerPaCollector {
                     continue;
                 };
 
+                seen_ids.insert(id.clone());
+
                 let name = resolve_pa_name(pid, dev_info.product_string());
 
                 devices.push(DeviceBattery::new(
                     id,
-                    name.clone(),
-                    DeviceType::guess_from_name(&name),
+                    name,
+                    // This collector only ever handles headsets, so the type is known.
+                    DeviceType::Headset,
                     percentage,
                     is_charging,
                     true,
@@ -343,6 +377,16 @@ mod tests {
         assert_eq!(parse_pa_reply(&reply, CMD_BATTERY), None);
 
         assert_eq!(parse_pa_reply(&[], CMD_BATTERY), None);
+
+        // A report-ID frame must not also be retried at the shifted offset: doing so would
+        // place the command window over ordinary payload bytes and can match by accident.
+        let mut unrelated = [0u8; REPORT_LEN];
+        unrelated[0] = REPORT_ID;
+        unrelated[11] = CMD_BATTERY;
+        unrelated[12] = 0x01;
+        unrelated[13] = 1;
+        unrelated[14] = 0x55;
+        assert_eq!(parse_pa_reply(&unrelated, CMD_BATTERY), None);
         assert_eq!(parse_pa_reply(&[0u8; 8], CMD_BATTERY), None);
     }
 
@@ -358,7 +402,10 @@ mod tests {
         );
         // No usable product string: fall back to the family name.
         assert_eq!(resolve_pa_name(0x0555, None), "Razer BlackShark V2 Pro");
-        assert_eq!(resolve_pa_name(0x0555, Some("  ")), "Razer BlackShark V2 Pro");
+        assert_eq!(
+            resolve_pa_name(0x0555, Some("  ")),
+            "Razer BlackShark V2 Pro"
+        );
         assert_eq!(resolve_pa_name(0x9999, None), "Razer Headset (9999)");
     }
 }
