@@ -11,7 +11,6 @@ use super::macos_iokit::AppleIokitCollector;
 use super::nintendo::NintendoCollector;
 use super::razer::RazerCollector;
 use super::razer_pa::RazerPaCollector;
-use super::vxe_atk::VxeAtkCollector;
 use super::vxe_atk::{AtkSplitCollector, VxeAtkCollector};
 #[cfg(windows)]
 use super::xinput::XInputCollector;

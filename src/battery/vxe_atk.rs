@@ -8,7 +8,7 @@
 //!
 //! Frame layout: a report ID followed by a 16-byte payload.
 //! ```text
-//! request:  [0]=0x08 (report id) [1]=cmd [2..14]=args [15]=0x4D - sum([1..15])
+//! request:  [0]=0x08 (report id) [1]=cmd [2..15]=args [16]=0x4D - sum([1..16])
 //! reply:    [0]=0x08 (report id) [1]=cmd [5]=len [6]=percent [7]=charging [8..9]=millivolts
 //! ```
 //! The checksum covers the 15 payload bytes only and deliberately excludes the report ID.
@@ -74,7 +74,7 @@ pub fn frame_query(cmd_id: u8) -> [u8; FRAME_LEN] {
     b
 }
 
-/// True when `frame[15]` is the checksum of `frame[1..15]`.
+/// True when `frame[16]` is the checksum of `frame[1..16]`.
 pub fn has_valid_checksum(frame: &[u8]) -> bool {
     if frame.len() < FRAME_LEN {
         return false;
@@ -104,7 +104,12 @@ pub fn parse_battery_reply(frame: &[u8]) -> Option<(u8, bool, Option<u16>)> {
         return None;
     }
 
-    let percentage = frame[REPLY_DATA_OFF].min(100);
+    // Reject rather than clamp: a firmware sentinel such as 0xFF means "unknown" or an error
+    // state, and clamping it to 100 would turn that into a confident full-battery reading.
+    let percentage = frame[REPLY_DATA_OFF];
+    if percentage > 100 {
+        return None;
+    }
     let charging = len >= 2 && frame[REPLY_DATA_OFF + 1] != 0;
     let millivolts = if len >= 4 {
         let mv = ((frame[REPLY_DATA_OFF + 2] as u16) << 8) | frame[REPLY_DATA_OFF + 3] as u16;
@@ -134,9 +139,9 @@ pub fn resolve_atk_name(pid: u16, product_string: Option<&str>) -> String {
         if !trimmed.is_empty() {
             return trimmed
                 .replace("Wireless mouse -1k dongle", "VXE Wireless Mouse")
+                .replace(" Receiver", "")
                 .replace(" dongle", "")
                 .replace(" Dongle", "")
-                .replace("Receiver", "Receiver")
                 .trim()
                 .to_string();
         }
@@ -208,14 +213,19 @@ impl BatteryCollector for VxeAtkCollector {
             let mut devices = Vec::new();
             let mut seen_ids = std::collections::HashSet::new();
 
-            // The command channel is the 0xFF02 collection; several other collections share the
-            // same VID/PID (keyboard, consumer control, the 0xFF04 identify channel), and writing
-            // the frame to any of them fails harmlessly, so the usage page is only a preference.
-            let mut candidates: Vec<_> = api
+            // Only the 0xFF02 collection is the command channel. Several other collections share
+            // the same VID/PID (keyboard, consumer control, the 0xFF04 identify channel) and
+            // opening them fails harmlessly, but when the mouse is powered off the command
+            // channel answers nothing, so merely sorting it first would fall through and write
+            // 17-byte vendor frames to every unrelated collection on each poll.
+            let candidates: Vec<_> = api
                 .device_list()
-                .filter(|d| d.vendor_id() == VXE_VID && ATK_PIDS.contains(&d.product_id()))
+                .filter(|d| {
+                    d.vendor_id() == VXE_VID
+                        && ATK_PIDS.contains(&d.product_id())
+                        && d.usage_page() == ATK_USAGE_PAGE
+                })
                 .collect();
-            candidates.sort_by_key(|d| u8::from(d.usage_page() != ATK_USAGE_PAGE));
 
             for dev_info in candidates {
                 let pid = dev_info.product_id();
@@ -312,7 +322,11 @@ pub fn parse_split_battery_reply(frame: &[u8]) -> Option<(u8, bool)> {
         return None;
     }
 
-    let percentage = frame[REPLY_DATA_OFF].min(100);
+    // Same rejection as `parse_battery_reply`: a sentinel above 100 is not a battery level.
+    let percentage = frame[REPLY_DATA_OFF];
+    if percentage > 100 {
+        return None;
+    }
     let charging = len >= 2 && frame[REPLY_DATA_OFF + 1] != 0;
     Some((percentage, charging))
 }
@@ -604,15 +618,17 @@ mod tests {
     }
 
     #[test]
-    fn test_percentage_is_clamped() {
+    fn test_percentage_above_range_is_rejected() {
         let mut frame = [
             0x08, 0x04, 0x00, 0x00, 0x00, 0x02, 0x2D, 0x00, 0x0E, 0xF2, 0x00, 0x00, 0x00, 0x00,
             0x00, 0x00, 0x00,
         ];
+        // A firmware sentinel ("unknown" or an error state) must not be clamped into a
+        // confident 100 % reading.
         frame[REPLY_DATA_OFF] = 0xFF;
         let sum: u16 = frame[1..PAYLOAD_LEN].iter().map(|&x| x as u16).sum();
         frame[PAYLOAD_LEN] = (CHECKSUM_BASE as u16).wrapping_sub(sum) as u8;
-        assert_eq!(parse_battery_reply(&frame).map(|r| r.0), Some(100));
+        assert_eq!(parse_battery_reply(&frame), None);
     }
 
     #[test]
