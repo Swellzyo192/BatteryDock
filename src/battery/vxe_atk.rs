@@ -329,8 +329,15 @@ pub fn read_split_battery(cmd_device: &HidDevice, notify_device: &HidDevice) -> 
                 continue;
             }
             saw_report = true;
-            if let Some(value) = parse_split_battery_reply(&buf[..n]) {
-                return Some(value);
+            if let Some((percentage, charging)) = parse_split_battery_reply(&buf[..n]) {
+                // This receiver keeps answering with a cached frame after the mouse is switched
+                // off, and once the cache expires it reports 0% instead of going silent. A
+                // wireless mouse at 0% is off, not empty, so report "no reading" and let the
+                // engine's disconnect debounce drop it.
+                if percentage == 0 && !charging {
+                    return None;
+                }
+                return Some((percentage, charging));
             }
         }
 
