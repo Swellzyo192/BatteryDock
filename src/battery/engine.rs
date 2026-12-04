@@ -12,6 +12,7 @@ use super::nintendo::NintendoCollector;
 use super::razer::RazerCollector;
 use super::razer_pa::RazerPaCollector;
 use super::vxe_atk::VxeAtkCollector;
+use super::vxe_atk::{AtkSplitCollector, VxeAtkCollector};
 #[cfg(windows)]
 use super::xinput::XInputCollector;
 use super::{BatteryCollector, DeviceBattery};
@@ -57,6 +58,9 @@ impl BatteryEngine {
                 // VXE/ATK mice expose no feature reports on their command channel, so the
                 // query frame has to travel over interrupt writes.
                 Box::new(VxeAtkCollector::new()),
+                // Split-channel ATK receivers answer on a separate 0xFF01 collection, so the
+                // interrupt-only collector above closes their command handle without a reply.
+                Box::new(AtkSplitCollector::new()),
                 Box::new(GenericHidCollector::new()),
                 Box::new(AudioHeadsetCollector::new()),
                 #[cfg(windows)]

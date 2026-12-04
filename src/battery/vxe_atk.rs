@@ -250,9 +250,242 @@ impl BatteryCollector for VxeAtkCollector {
     }
 }
 
+// ---------------------------------------------------------------------------
+// Split-channel receivers (Beken / Compx combo dongles)
+// ---------------------------------------------------------------------------
+
+/// Combo receivers that speak the same ATK payload but split it across two collections: the
+/// query goes out as a 17-byte **feature** report on `0xFF02`, and the reply arrives as an
+/// interrupt input report on a **separate** `0xFF01` collection. Writing the frame to the
+/// notification collection or reading it back from the command collection yields nothing, which
+/// is why the interrupt-channel collector above never sees these receivers.
+pub const SPLIT_VID: u16 = 0x25a7;
+
+/// Receivers known to use the split-channel layout.
+pub const SPLIT_PIDS: [u16; 1] = [
+    0xfa7c, // "2.4G Wireless Receiver" combo dongle (mouse + keyboard)
+];
+
+const SPLIT_CMD_USAGE_PAGE: u16 = 0xFF02;
+const SPLIT_NOTIFY_USAGE_PAGE: u16 = 0xFF01;
+
+/// A split-channel reply is checksummed one lower than an interrupt-channel one (`0x4C` instead
+/// of `0x4D`). Measured on a live 25a7:fa7c receiver: `0x4C - sum([1..15])` reproduces both
+/// captured frames exactly, while the `0x4D` base used for 373b receivers is off by one.
+const SPLIT_REPLY_CHECKSUM_BASE: u8 = 0x4C;
+
+/// Decodes a split-channel battery reply (report ID + 16-byte ATK payload).
+pub fn parse_split_battery_reply(frame: &[u8]) -> Option<(u8, bool)> {
+    if frame.len() < FRAME_LEN {
+        return None;
+    }
+
+    let sum: u16 = frame[1..PAYLOAD_LEN].iter().map(|&x| x as u16).sum();
+    if (SPLIT_REPLY_CHECKSUM_BASE as u16).wrapping_sub(sum) as u8 != frame[PAYLOAD_LEN] {
+        return None;
+    }
+    if frame[REPLY_CMD_OFF] != CMD_BATTERY {
+        return None;
+    }
+
+    let len = (frame[REPLY_LEN_OFF] as usize).min(MAX_DATA_LEN);
+    if len < 1 || frame.len() < REPLY_DATA_OFF + len {
+        return None;
+    }
+
+    let percentage = frame[REPLY_DATA_OFF].min(100);
+    let charging = len >= 2 && frame[REPLY_DATA_OFF + 1] != 0;
+    Some((percentage, charging))
+}
+
+/// Sends the battery query to the command collection and reads the reply from the notification
+/// collection.
+pub fn read_split_battery(cmd_device: &HidDevice, notify_device: &HidDevice) -> Option<(u8, bool)> {
+    // Drop whatever the receiver queued while nobody was reading (heartbeats, button reports);
+    // a stale frame would otherwise be parsed as the answer.
+    let mut buf = [0u8; FRAME_LEN];
+    for _ in 0..32 {
+        match notify_device.read_timeout(&mut buf, 5) {
+            Ok(n) if n > 0 => continue,
+            _ => break,
+        }
+    }
+
+    for _ in 0..ATTEMPTS {
+        if cmd_device
+            .send_feature_report(&frame_query(CMD_BATTERY))
+            .is_err()
+        {
+            break;
+        }
+
+        let deadline = Instant::now() + Duration::from_millis(REPLY_TIMEOUT_MS as u64);
+        let mut saw_report = false;
+        while Instant::now() < deadline {
+            let Ok(n) = notify_device.read_timeout(&mut buf, 50) else {
+                break;
+            };
+            if n == 0 {
+                continue;
+            }
+            saw_report = true;
+            if let Some(value) = parse_split_battery_reply(&buf[..n]) {
+                return Some(value);
+            }
+        }
+
+        // Silence means the paired device is off or asleep; retrying only burns the shared poll
+        // thread, exactly like the interrupt-channel collector above.
+        if !saw_report {
+            break;
+        }
+
+        std::thread::sleep(Duration::from_millis(20));
+    }
+
+    None
+}
+
+/// Resolves a friendly name for a split-channel receiver.
+pub fn resolve_split_name(pid: u16, product_string: Option<&str>) -> String {
+    if pid == 0xfa7c {
+        return "Beken / Compx Wireless Mouse".to_string();
+    }
+
+    if let Some(s) = product_string {
+        let trimmed = s.trim();
+        if !trimmed.is_empty() {
+            return trimmed.to_string();
+        }
+    }
+
+    format!("ATK Split Wireless Mouse ({:04x})", pid)
+}
+
+pub struct AtkSplitCollector;
+
+impl AtkSplitCollector {
+    pub fn new() -> Self {
+        Self
+    }
+}
+
+impl BatteryCollector for AtkSplitCollector {
+    fn poll_devices(&self) -> Vec<DeviceBattery> {
+        super::with_hid_api(move |api| {
+            let mut devices = Vec::new();
+            let mut seen_ids = std::collections::HashSet::new();
+
+            // Command and notification live on different collections of the same composite
+            // device, so pair them up by product id before opening anything.
+            let mut cmd_channels = Vec::new();
+            let mut notify_channels = std::collections::HashMap::new();
+            for info in api.device_list() {
+                if info.vendor_id() != SPLIT_VID || !SPLIT_PIDS.contains(&info.product_id()) {
+                    continue;
+                }
+                match info.usage_page() {
+                    SPLIT_CMD_USAGE_PAGE => cmd_channels.push(info),
+                    SPLIT_NOTIFY_USAGE_PAGE => {
+                        notify_channels.insert(info.product_id(), info);
+                    }
+                    _ => {}
+                }
+            }
+
+            for dev_info in cmd_channels {
+                let pid = dev_info.product_id();
+                let Some(notify_info) = notify_channels.get(&pid) else {
+                    continue;
+                };
+
+                let serial = dev_info
+                    .serial_number()
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_string)
+                    .unwrap_or_else(|| dev_info.path().to_string_lossy().to_string());
+                let id = format!("atk_split_{:04x}_{}", pid, serial);
+
+                // Record the id only after a successful read, so a non-command collection under
+                // the same VID/PID cannot claim it and hide the real one behind it.
+                if seen_ids.contains(&id) {
+                    continue;
+                }
+
+                let Ok(cmd_device) = dev_info.open_device(&api) else {
+                    continue;
+                };
+                let Ok(notify_device) = notify_info.open_device(&api) else {
+                    continue;
+                };
+
+                let Some((percentage, is_charging)) =
+                    read_split_battery(&cmd_device, &notify_device)
+                else {
+                    continue;
+                };
+
+                seen_ids.insert(id.clone());
+                devices.push(DeviceBattery::new(
+                    id,
+                    resolve_split_name(pid, dev_info.product_string()),
+                    DeviceType::Mouse,
+                    percentage,
+                    is_charging,
+                    true,
+                    BatterySource::AtkSplitHid,
+                ));
+            }
+
+            devices
+        })
+        .unwrap_or_default()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_parse_split_reply_live_frame() {
+        // Captured from a 25a7:fa7c receiver; the vendor utility reports the same 75 %.
+        let frame = [
+            0x09, 0x04, 0x00, 0x00, 0x00, 0x02, 0x4b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0xfb,
+        ];
+        assert_eq!(parse_split_battery_reply(&frame), Some((75, false)));
+    }
+
+    #[test]
+    fn test_parse_split_rejects_ack_without_payload() {
+        // Reply to command 0x00: valid checksum, but not the battery command and no data.
+        let frame = [
+            0x09, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x4b,
+        ];
+        assert_eq!(parse_split_battery_reply(&frame), None);
+    }
+
+    #[test]
+    fn test_parse_split_rejects_corrupt_checksum() {
+        let mut frame = [
+            0x09, 0x04, 0x00, 0x00, 0x00, 0x02, 0x4b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0xfb,
+        ];
+        frame[6] = 0x4a;
+        assert_eq!(parse_split_battery_reply(&frame), None);
+    }
+
+    #[test]
+    fn test_resolve_split_name() {
+        assert_eq!(
+            resolve_split_name(0xfa7c, None),
+            "Beken / Compx Wireless Mouse"
+        );
+        assert_eq!(resolve_split_name(0x1234, Some(" Acme ")), "Acme");
+    }
 
     #[test]
     fn test_frame_query_layout() {
@@ -409,5 +642,24 @@ mod tests {
             );
         }
         assert!(!devices.is_empty(), "ATK collector found nothing");
+    }
+
+    /// Reads the real split-channel receiver attached to this machine. Run with `--ignored`.
+    #[test]
+    #[ignore]
+    fn live_split_reads_real_receiver() {
+        let devices = AtkSplitCollector::new().poll_devices();
+        println!("detected {} split-channel device(s)", devices.len());
+        for d in &devices {
+            println!(
+                "  {} -> {}% charging={} type={:?} source={}",
+                d.name,
+                d.percentage,
+                d.is_charging,
+                d.device_type,
+                d.source.display_name()
+            );
+        }
+        assert!(!devices.is_empty(), "split collector found nothing");
     }
 }
