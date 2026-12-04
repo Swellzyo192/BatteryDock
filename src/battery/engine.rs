@@ -10,6 +10,7 @@ use super::logitech_hidpp::LogitechHidppCollector;
 use super::macos_iokit::AppleIokitCollector;
 use super::nintendo::NintendoCollector;
 use super::razer::RazerCollector;
+use super::razer_pa::RazerPaCollector;
 #[cfg(windows)]
 use super::xinput::XInputCollector;
 use super::{BatteryCollector, DeviceBattery};
@@ -48,6 +49,10 @@ impl BatteryEngine {
             let mut collectors: Vec<Box<dyn BatteryCollector>> = vec![
                 Box::new(LogitechHidppCollector::new()),
                 Box::new(RazerCollector::new()),
+                // Registered right after RazerCollector: RazerCollector gives up on these
+                // receivers at send_feature_report(), so this collector gets the next look.
+                // The PA family exposes no feature reports and needs its interrupt path.
+                Box::new(RazerPaCollector::new()),
                 Box::new(GenericHidCollector::new()),
                 Box::new(AudioHeadsetCollector::new()),
                 #[cfg(windows)]
