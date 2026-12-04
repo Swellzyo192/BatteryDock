@@ -44,6 +44,9 @@ const CMD_CHARGING: u8 = 0x2A;
 
 /// Offset of the echoed command byte in a reply frame.
 const REPLY_CMD_OFF: usize = 12;
+/// Offset of the `PI` header that every reply and heartbeat carries.
+const REPLY_MAGIC_OFF: usize = 2;
+const REPLY_MAGIC: [u8; 2] = [0x50, 0x49];
 const ATTEMPTS: u8 = 3;
 const REPLY_TIMEOUT_MS: u64 = 150;
 /// Pause after a remote frame; the link needs a moment before it will accept a query.
@@ -90,6 +93,10 @@ pub fn frame_remote(on: bool) -> [u8; REPORT_LEN] {
 ///
 /// `hidapi` keeps the report ID as the first byte of an input report; a variant without it is
 /// accepted as well, since some backends strip it.
+///
+/// Every reply the receiver sends — ACKs as well as the unsolicited heartbeats it emits while
+/// the headset is powered off — carries the `PI` (0x50 0x49) header at index 2. Requiring it
+/// keeps ordinary input reports (volume wheel, mute button) from ever being read as an ACK.
 pub fn parse_pa_reply(data: &[u8], cmd_id: u8) -> Option<Vec<u8>> {
     if data.is_empty() {
         return None;
@@ -97,17 +104,22 @@ pub fn parse_pa_reply(data: &[u8], cmd_id: u8) -> Option<Vec<u8>> {
 
     for off in [0i32, -1] {
         // off == 0: reply includes the report ID, so the command sits at index 12.
-        // off == -1: reply starts at the command payload, one byte earlier.
+        // off == -1: report ID stripped, so everything shifts down by one.
         if off == 0 && data[0] != REPORT_ID {
             continue;
         }
         // Only fall back to the shifted window when the buffer clearly is not a report-ID
-        // frame. Testing both offsets on the same buffer would let an unrelated input report
-        // (volume wheel, mute button) match by accident, since the shifted window then sits
-        // over ordinary payload bytes.
+        // frame. Testing both offsets on the same buffer would place the command window over
+        // ordinary payload bytes and could match by accident.
         if off == -1 && data[0] == REPORT_ID {
             continue;
         }
+
+        let magic_idx = (REPLY_MAGIC_OFF as i32 + off) as usize;
+        if data.len() <= magic_idx + 1 || data[magic_idx..magic_idx + 2] != REPLY_MAGIC {
+            continue;
+        }
+
         let cmd_idx = REPLY_CMD_OFF as i32 + off;
         if cmd_idx < 0 {
             continue;
@@ -343,6 +355,8 @@ mod tests {
     fn test_parse_reply_with_report_id() {
         let mut reply = [0u8; REPORT_LEN];
         reply[0] = REPORT_ID;
+        reply[REPLY_MAGIC_OFF] = REPLY_MAGIC[0];
+        reply[REPLY_MAGIC_OFF + 1] = REPLY_MAGIC[1];
         reply[12] = CMD_BATTERY;
         reply[13] = 0x01;
         reply[14] = 1;
@@ -354,6 +368,8 @@ mod tests {
     fn test_parse_reply_without_report_id() {
         // Backend stripped the report ID, so everything shifts down by one.
         let mut reply = [0u8; REPORT_LEN];
+        reply[REPLY_MAGIC_OFF - 1] = REPLY_MAGIC[0];
+        reply[REPLY_MAGIC_OFF] = REPLY_MAGIC[1];
         reply[11] = CMD_BATTERY;
         reply[12] = 0x01;
         reply[13] = 1;
@@ -362,9 +378,36 @@ mod tests {
     }
 
     #[test]
+    fn test_parse_rejects_frame_without_pi_header() {
+        // Shape-valid ACK but no `PI` header: not a PA reply.
+        let mut reply = [0u8; REPORT_LEN];
+        reply[0] = REPORT_ID;
+        reply[12] = CMD_BATTERY;
+        reply[13] = 0x01;
+        reply[14] = 1;
+        reply[15] = 55;
+        assert_eq!(parse_pa_reply(&reply, CMD_BATTERY), None);
+    }
+
+    #[test]
+    fn test_parse_rejects_offline_heartbeat() {
+        // Captured with the headset powered off: the receiver still emits heartbeats with the
+        // `PI` header and even the echo byte at index 12, but no ACK flag and no payload. This
+        // must never be read as 0 %.
+        let heartbeat = [
+            0x02, 0x0D, 0x50, 0x49, 0x01, 0xC0, 0x15, 0xFD, 0x95, 0x02, 0x03, 0x00, 0x0E, 0x80,
+            0x00, 0x50, 0x49, 0x01, 0xC0, 0x15, 0x4E, 0x95, 0x02, 0x03,
+        ];
+        assert_eq!(parse_pa_reply(&heartbeat, CMD_BATTERY), None);
+        assert_eq!(parse_pa_reply(&heartbeat, CMD_CHARGING), None);
+    }
+
+    #[test]
     fn test_parse_reply_rejects_foreign_or_naked_frames() {
         let mut reply = [0u8; REPORT_LEN];
         reply[0] = REPORT_ID;
+        reply[REPLY_MAGIC_OFF] = REPLY_MAGIC[0];
+        reply[REPLY_MAGIC_OFF + 1] = REPLY_MAGIC[1];
         reply[12] = CMD_CHARGING;
         reply[13] = 0x01;
         reply[14] = 1;
