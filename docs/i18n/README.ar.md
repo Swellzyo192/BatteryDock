@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[تنزيل v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [الإبلاغ عن خطأ](https://github.com/jorjanion/BatteryDock/issues/new) · [طلب دعم جهاز](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [سجل التغييرات](../../CHANGELOG.md)
+[تنزيل v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [الإبلاغ عن خطأ](https://github.com/jorjanion/BatteryDock/issues/new) · [طلب دعم جهاز](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [سجل التغييرات](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@
 احصل على أحدث إصدار من **[صفحة الإصدارات](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. نزّل **`BatteryDock-Setup-v1.1.1.exe`** (مثبّت Windows)، أو **`BatteryDock-Windows-Portable.zip`** إذا كنت تفضل نسخة محمولة بدون تثبيت.
+1. نزّل **`BatteryDock-Setup-v1.2.0.exe`** (مثبّت Windows)، أو **`BatteryDock-Windows-Portable.zip`** إذا كنت تفضل نسخة محمولة بدون تثبيت.
 2. شغّله ويمكنك تفعيل خيار **تشغيل BatteryDock عند بدء تشغيل Windows** من الإعدادات.
 3. سيظهر الشريط بجانب الساعة، وتبقيك التحديثات التلقائية المدمجة من GitHub على أحدث إصدار دائماً (ويمكن إيقافها من الإعدادات).
 

@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Download v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Report a Bug](https://github.com/jorjanion/BatteryDock/issues/new) · [Request Device Support](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](CHANGELOG.md)
+[Download v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Report a Bug](https://github.com/jorjanion/BatteryDock/issues/new) · [Request Device Support](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](CHANGELOG.md)
 
 <br />
 
@@ -164,7 +164,7 @@ BatteryDock talks directly to your hardware over HID, WinRT, macOS IOKit, and Bl
 Get the latest version from the **[Releases page](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Download **`BatteryDock-Setup-v1.1.1.exe`** (Windows installer), or **`BatteryDock-Windows-Portable.zip`** if you prefer a portable build with no installation.
+1. Download **`BatteryDock-Setup-v1.2.0.exe`** (Windows installer), or **`BatteryDock-Windows-Portable.zip`** if you prefer a portable build with no installation.
 2. Run it and optionally enable **Start BatteryDock when Windows boots** in Settings.
 3. BatteryDock will appear on your taskbar next to the clock. Built-in GitHub auto-updates keep you up to date automatically (can be toggled off in Settings).
 

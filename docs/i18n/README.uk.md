@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Завантажити v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Повідомити про помилку](https://github.com/jorjanion/BatteryDock/issues/new) · [Запросити пристрій](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Зміни](../../CHANGELOG.md)
+[Завантажити v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Повідомити про помилку](https://github.com/jorjanion/BatteryDock/issues/new) · [Запросити пристрій](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Зміни](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock читає заряд напряму через HID, WinRT, macOS IO
 Завантажте останню версію зі **[сторінки Releases](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Завантажте **`BatteryDock-Setup-v1.1.1.exe`** (інсталятор Windows) або **`BatteryDock-Windows-Portable.zip`** (портативна версія без встановлення).
+1. Завантажте **`BatteryDock-Setup-v1.2.0.exe`** (інсталятор Windows) або **`BatteryDock-Windows-Portable.zip`** (портативна версія без встановлення).
 2. Запустіть і за бажанням увімкніть **Запускати BatteryDock разом із Windows** у налаштуваннях.
 3. Панель з'явиться біля годинника. Вбудовані автооновлення з GitHub тримають програму актуальною (їх можна вимкнути в налаштуваннях).
 

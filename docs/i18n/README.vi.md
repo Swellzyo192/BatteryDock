@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Tải v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Báo lỗi](https://github.com/jorjanion/BatteryDock/issues/new) · [Yêu cầu hỗ trợ thiết bị](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Lịch sử thay đổi](../../CHANGELOG.md)
+[Tải v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Báo lỗi](https://github.com/jorjanion/BatteryDock/issues/new) · [Yêu cầu hỗ trợ thiết bị](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Lịch sử thay đổi](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock đọc trực tiếp qua HID, WinRT, macOS IOKit và Bluetooth mà k
 Tải bản mới nhất tại **[trang Releases](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Tải **`BatteryDock-Setup-v1.1.1.exe`** (bộ cài) hoặc **`BatteryDock-Windows-Portable.zip`** (bản chạy ngay không cần cài đặt).
+1. Tải **`BatteryDock-Setup-v1.2.0.exe`** (bộ cài) hoặc **`BatteryDock-Windows-Portable.zip`** (bản chạy ngay không cần cài đặt).
 2. Mở ứng dụng và tùy chọn bật **Khởi động BatteryDock cùng Windows** trong Cài đặt.
 3. Thanh pin sẽ hiện cạnh đồng hồ trên thanh tác vụ cùng tính năng tự cập nhật từ GitHub (có thể tắt trong Cài đặt).
 

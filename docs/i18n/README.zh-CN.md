@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[下载 v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [报告问题](https://github.com/jorjanion/BatteryDock/issues/new) · [请求设备支持](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [更新日志](../../CHANGELOG.md)
+[下载 v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [报告问题](https://github.com/jorjanion/BatteryDock/issues/new) · [请求设备支持](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [更新日志](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock 通过 HID、WinRT、macOS IOKit 和蓝牙直接读取硬件电量�
 前往 **[Releases 页面](https://github.com/jorjanion/BatteryDock/releases/latest)** 获取最新版本:
 
 ### Windows (10 / 11)
-1. 下载 **`BatteryDock-Setup-v1.1.1.exe`** (安装版) 或 **`BatteryDock-Windows-Portable.zip`** (免安装便携版)。
+1. 下载 **`BatteryDock-Setup-v1.2.0.exe`** (安装版) 或 **`BatteryDock-Windows-Portable.zip`** (免安装便携版)。
 2. 运行后可在设置中按需开启开机自启。
 3. 电量条将出现在任务栏时钟旁，内置 GitHub 自动更新检查 (可在设置中关闭)。
 

@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Descargar v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Reportar un error](https://github.com/jorjanion/BatteryDock/issues/new) · [Pedir soporte de dispositivo](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Cambios](../../CHANGELOG.md)
+[Descargar v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Reportar un error](https://github.com/jorjanion/BatteryDock/issues/new) · [Pedir soporte de dispositivo](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Cambios](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock se comunica directamente con tu hardware por HID, WinRT, macOS IOKit
 Descarga la última versión desde la **[página de Releases](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Descarga **`BatteryDock-Setup-v1.1.1.exe`** (instalador para Windows) o **`BatteryDock-Windows-Portable.zip`** si prefieres una versión portable sin instalación.
+1. Descarga **`BatteryDock-Setup-v1.2.0.exe`** (instalador para Windows) o **`BatteryDock-Windows-Portable.zip`** si prefieres una versión portable sin instalación.
 2. Ejecútalo y, si quieres, activa **Iniciar BatteryDock con Windows** en Ajustes.
 3. BatteryDock aparecerá en tu barra de tareas junto al reloj. Incluye actualizaciones automáticas desde GitHub (puedes desactivarlas en Ajustes).
 

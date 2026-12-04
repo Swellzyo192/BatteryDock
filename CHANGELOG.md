@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-12-04
+
+BatteryDock 1.2.0 expands native wireless peripheral support with new vendor HID collectors for Razer BlackShark V2 Pro headsets and VXE / ATK / Beken wireless mice.
+
+### Added
+- **Razer BlackShark V2 Pro Wireless Support (PA Protocol) (#3)**: Added a dedicated `RazerPaCollector` for BlackShark V2 Pro receivers (`1532:0555`, `1532:0556`, `1532:0583`) that communicate over 64-byte interrupt reports instead of standard Razer feature reports, with `PI` reply header validation and clean remote-mode teardown (contributed by @Swellzyo192).
+- **VXE / ATK Wireless Mice & Split-Channel Receiver Support (#4)**: Added `VxeAtkCollector` for VXE / ATK wireless mice (`373b:1085`, `373b:f58a`, `373b:f58e`, `373b:10c9`) using 17-byte ATK/WE interrupt framing, plus `AtkSplitCollector` for Beken / Compx combo receivers (`25a7:fa7c`) that split commands (`0xFF02`) and replies (`0xFF01`) across two HID collections (contributed by @Swellzyo192).
+
+---
+
 ## [1.1.1] - 2026-12-01
 
 BatteryDock 1.1.1 fixes multi-monitor pill freezing during fullscreen gaming, improves `Win + D` visibility, filters disconnected Logitech G HUB devices, and upgrades the auto-updater and context menus.

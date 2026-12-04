@@ -163,7 +163,7 @@ BatteryDock बिना वेंडर सॉफ्टवेयर के HID,
 **[Releases पेज](https://github.com/jorjanion/BatteryDock/releases/latest)** से नवीनतम संस्करण प्राप्त करें:
 
 ### Windows (10 / 11)
-1. **`BatteryDock-Setup-v1.1.1.exe`** (Windows इंस्टॉलर) डाउनलोड करें, या यदि आप बिना इंस्टॉलेशन वाला पोर्टेबल वर्जन चाहते हैं तो **`BatteryDock-Windows-Portable.zip`** डाउनलोड करें।
+1. **`BatteryDock-Setup-v1.2.0.exe`** (Windows इंस्टॉलर) डाउनलोड करें, या यदि आप बिना इंस्टॉलेशन वाला पोर्टेबल वर्जन चाहते हैं तो **`BatteryDock-Windows-Portable.zip`** डाउनलोड करें।
 2. इसे चलाएं और चाहें तो सेटिंग्स में **Windows शुरू होने पर BatteryDock चलाएं** विकल्प चालू करें।
 3. यह घड़ी के पास टास्कबार पर दिखाई देगा। बिल्ट-इन GitHub ऑटो-अपडेट आपको अपने आप अप-टू-डेट रखते हैं (सेटिंग्स में इसे बंद किया जा सकता है)।
 

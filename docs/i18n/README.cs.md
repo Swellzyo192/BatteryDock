@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Stáhnout v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Nahlásit chybu](https://github.com/jorjanion/BatteryDock/issues/new) · [Požádat o podporu zařízení](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Změny](../../CHANGELOG.md)
+[Stáhnout v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Nahlásit chybu](https://github.com/jorjanion/BatteryDock/issues/new) · [Požádat o podporu zařízení](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Změny](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock komunikuje s hardwarem přímo přes HID, WinRT, macOS IOKit a Bluet
 Stáhněte nejnovější verzi na **[stránce Releases](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Stáhněte **`BatteryDock-Setup-v1.1.1.exe`** (instalátor) nebo **`BatteryDock-Windows-Portable.zip`** (přenosná verze bez instalace).
+1. Stáhněte **`BatteryDock-Setup-v1.2.0.exe`** (instalátor) nebo **`BatteryDock-Windows-Portable.zip`** (přenosná verze bez instalace).
 2. Spusťte aplikaci a volitelně zapněte spuštění při startu Windows v Nastavení.
 3. Panel se zobrazí vedle hodin s automatickými aktualizacemi z GitHubu (lze vypnout v Nastavení).
 

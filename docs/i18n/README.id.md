@@ -14,7 +14,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20macOS-0078D6?style=flat-square)](https://github.com/jorjanion/BatteryDock)
 [![Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 
-[Unduh v1.1.1](https://github.com/jorjanion/BatteryDock/releases/latest) · [Laporkan Bug](https://github.com/jorjanion/BatteryDock/issues/new) · [Minta Dukungan Perangkat](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](../../CHANGELOG.md)
+[Unduh v1.2.0](https://github.com/jorjanion/BatteryDock/releases/latest) · [Laporkan Bug](https://github.com/jorjanion/BatteryDock/issues/new) · [Minta Dukungan Perangkat](https://github.com/jorjanion/BatteryDock/issues/new?template=device-support.md) · [Changelog](../../CHANGELOG.md)
 
 <br />
 
@@ -163,7 +163,7 @@ BatteryDock berkomunikasi langsung lewat HID, WinRT, macOS IOKit, dan Bluetooth 
 Dapatkan versi terbaru di **[halaman Releases](https://github.com/jorjanion/BatteryDock/releases/latest)**:
 
 ### Windows (10 / 11)
-1. Unduh **`BatteryDock-Setup-v1.1.1.exe`** (installer Windows), atau **`BatteryDock-Windows-Portable.zip`** jika Anda lebih suka versi portabel tanpa instalasi.
+1. Unduh **`BatteryDock-Setup-v1.2.0.exe`** (installer Windows), atau **`BatteryDock-Windows-Portable.zip`** jika Anda lebih suka versi portabel tanpa instalasi.
 2. Jalankan dan aktifkan opsi **Mulai BatteryDock saat Windows boot** di Pengaturan jika diinginkan.
 3. Indikator akan muncul di taskbar samping jam. Pembaruan otomatis GitHub bawaan menjaga aplikasi tetap mutakhir (dapat dimatikan di Pengaturan).
 
