@@ -1,5 +1,6 @@
 use crate::battery::{DeviceBattery, DeviceType};
-use tray_icon::menu::{Menu, MenuId, MenuItem, PredefinedMenuItem};
+use crate::i18n::Language;
+use tray_icon::menu::{Menu, MenuId, MenuItem, PredefinedMenuItem, Submenu};
 use tray_icon::{Icon, TrayIcon, TrayIconBuilder};
 
 pub struct SystemTray {
@@ -16,6 +17,8 @@ pub struct SystemTray {
     _reset_item: MenuItem,
     _restart_item: MenuItem,
     _quit_item: MenuItem,
+    _language_submenu: Submenu,
+    pub language_item_ids: Vec<(MenuId, Language)>,
     pub settings_item_id: MenuId,
     pub refresh_item_id: MenuId,
     pub check_updates_item_id: MenuId,
@@ -107,6 +110,16 @@ impl SystemTray {
         let restart_item = MenuItem::new(restart_label, true, None);
         let quit_item = MenuItem::new(quit_label, true, None);
 
+        // Language quick switcher: one entry per supported locale, using each
+        // language's own native name so the list stays readable in any locale.
+        let language_submenu = Submenu::new("🌐 Language", true);
+        let mut language_item_ids: Vec<(MenuId, Language)> = Vec::new();
+        for &lang in Language::ALL {
+            let item = MenuItem::new(lang.display_name(), true, None);
+            language_item_ids.push((item.id().clone(), lang));
+            language_submenu.append(&item)?;
+        }
+
         let settings_id = settings_item.id().clone();
         let refresh_id = refresh_item.id().clone();
         let check_updates_id = check_updates_item.id().clone();
@@ -124,6 +137,7 @@ impl SystemTray {
         menu.append(&settings_item)?;
         menu.append(&refresh_item)?;
         menu.append(&check_updates_item)?;
+        menu.append(&language_submenu)?;
         #[cfg(not(target_os = "macos"))]
         menu.append(&reset_item)?;
         menu.append(&restart_item)?;
@@ -149,6 +163,8 @@ impl SystemTray {
             _reset_item: reset_item,
             _restart_item: restart_item,
             _quit_item: quit_item,
+            _language_submenu: language_submenu,
+            language_item_ids,
             settings_item_id: settings_id,
             refresh_item_id: refresh_id,
             check_updates_item_id: check_updates_id,

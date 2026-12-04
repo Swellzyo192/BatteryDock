@@ -449,6 +449,14 @@ impl BatteryDockApp {
                 (None, None, None, None, None, None)
             };
 
+        // Quick language switcher entries from the tray menu. The main app
+        // reloads config from disk every 500 ms, so writing `language` there is
+        // enough to swap the UI locale and rebuild the fonts.
+        let language_ids = tray
+            .as_ref()
+            .map(|t| t.language_item_ids.clone())
+            .unwrap_or_default();
+
         #[cfg(target_os = "macos")]
         let tray = {
             if let Some(t) = tray {
@@ -504,6 +512,12 @@ impl BatteryDockApp {
                         if event.id == *sid {
                             open_settings_window();
                         }
+                    }
+                    if let Some((_, lang)) = language_ids.iter().find(|(id, _)| event.id == *id) {
+                        let mut cfg = AppConfig::load();
+                        cfg.language = *lang;
+                        cfg.save();
+                        ctx_tray.request_repaint();
                     }
                 }
 
