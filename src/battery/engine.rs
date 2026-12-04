@@ -11,6 +11,7 @@ use super::macos_iokit::AppleIokitCollector;
 use super::nintendo::NintendoCollector;
 use super::razer::RazerCollector;
 use super::razer_pa::RazerPaCollector;
+use super::vxe_atk::{AtkSplitCollector, VxeAtkCollector};
 #[cfg(windows)]
 use super::xinput::XInputCollector;
 use super::{BatteryCollector, DeviceBattery};
@@ -53,6 +54,12 @@ impl BatteryEngine {
                 // receivers at send_feature_report(), so this collector gets the next look.
                 // The PA family exposes no feature reports and needs its interrupt path.
                 Box::new(RazerPaCollector::new()),
+                // VXE/ATK mice expose no feature reports on their command channel, so the
+                // query frame has to travel over interrupt writes.
+                Box::new(VxeAtkCollector::new()),
+                // Split-channel ATK receivers answer on a separate 0xFF01 collection, so the
+                // interrupt-only collector above closes their command handle without a reply.
+                Box::new(AtkSplitCollector::new()),
                 Box::new(GenericHidCollector::new()),
                 Box::new(AudioHeadsetCollector::new()),
                 #[cfg(windows)]
