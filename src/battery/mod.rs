@@ -121,6 +121,7 @@ pub enum BatterySource {
     DualSenseHid,
     RazerHid,
     RazerPaHid,
+    VxeAtkHid,
     SteelSeriesHid,
     CorsairHid,
     GenericHid,
@@ -139,6 +140,7 @@ impl BatterySource {
             BatterySource::DualSenseHid => "PlayStation DualSense / DualShock",
             BatterySource::RazerHid => "Razer HyperSpeed Wireless",
             BatterySource::RazerPaHid => "Razer BlackShark Wireless (PA)",
+            BatterySource::VxeAtkHid => "VXE / ATK Wireless Mouse",
             BatterySource::SteelSeriesHid => "SteelSeries Quantum Wireless",
             BatterySource::CorsairHid => "Corsair SLIPSTREAM",
             BatterySource::GenericHid => "Universal HID Battery",
@@ -240,6 +242,7 @@ pub mod macos_iokit;
 pub mod nintendo;
 pub mod razer;
 pub mod razer_pa;
+pub mod vxe_atk;
 #[cfg(windows)]
 pub mod xinput;
 
