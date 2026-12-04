@@ -160,6 +160,7 @@ pub fn read_atk_battery(device: &HidDevice) -> Option<(u8, bool)> {
 
         let deadline = Instant::now() + Duration::from_millis(REPLY_TIMEOUT_MS as u64);
         let mut buf = [0u8; FRAME_LEN];
+        let mut saw_report = false;
         while Instant::now() < deadline {
             let Ok(n) = device.read_timeout(&mut buf, 50) else {
                 break;
@@ -167,9 +168,18 @@ pub fn read_atk_battery(device: &HidDevice) -> Option<(u8, bool)> {
             if n == 0 {
                 continue;
             }
+            saw_report = true;
             if let Some((percentage, charging, _mv)) = parse_battery_reply(&buf[..n]) {
                 return Some((percentage, charging));
             }
+        }
+
+        // Total silence means the receiver has nothing to relay: the mouse is switched off or
+        // asleep. Measured on a 373b:1085 receiver, not one of the retries ever produced a
+        // reply in that state, so retrying only burns the shared poll thread. A device that
+        // answers with unrelated or malformed frames is a different case and is still retried.
+        if !saw_report {
+            break;
         }
 
         std::thread::sleep(Duration::from_millis(20));
@@ -203,7 +213,11 @@ impl BatteryCollector for VxeAtkCollector {
                     .unwrap_or_else(|| dev_info.path().to_string_lossy().to_string());
 
                 let id = format!("vxe_atk_{:04x}_{}", pid, serial);
-                if !seen_ids.insert(id.clone()) {
+
+                // Skip only a device that was already read successfully. Recording the id
+                // before the read would let a non-command collection under the same VID/PID
+                // claim the id and hide the real one behind it.
+                if seen_ids.contains(&id) {
                     continue;
                 }
 
@@ -214,6 +228,8 @@ impl BatteryCollector for VxeAtkCollector {
                 let Some((percentage, is_charging)) = read_atk_battery(&device) else {
                     continue;
                 };
+
+                seen_ids.insert(id.clone());
 
                 let name = resolve_atk_name(pid, dev_info.product_string());
 
@@ -270,6 +286,31 @@ mod tests {
         ];
         assert!(has_valid_checksum(&frame));
         assert_eq!(parse_battery_reply(&frame), Some((45, false, None)));
+    }
+
+    #[test]
+    fn test_parse_live_reply_full_charge() {
+        // Captured from the same receiver once the mouse had charged: 100 %, not charging.
+        let frame = [
+            0x08, 0x04, 0x00, 0x00, 0x00, 0x02, 0x64, 0x00, 0x10, 0x1D, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0xB6,
+        ];
+        assert!(has_valid_checksum(&frame));
+        assert_eq!(parse_battery_reply(&frame), Some((100, false, None)));
+    }
+
+    #[test]
+    fn test_parse_accepts_zero_percent() {
+        // A genuinely empty battery reports 0 with a valid payload. That is a real reading and
+        // has to survive parsing; it is the "no reply at all" case that means the mouse is off.
+        let mut frame = [0u8; FRAME_LEN];
+        frame[0] = REPORT_ID;
+        frame[1] = CMD_BATTERY;
+        frame[REPLY_LEN_OFF] = 0x02;
+        frame[REPLY_DATA_OFF] = 0x00;
+        let sum: u16 = frame[1..PAYLOAD_LEN].iter().map(|&x| x as u16).sum();
+        frame[PAYLOAD_LEN] = (CHECKSUM_BASE as u16).wrapping_sub(sum) as u8;
+        assert_eq!(parse_battery_reply(&frame), Some((0, false, None)));
     }
 
     #[test]
